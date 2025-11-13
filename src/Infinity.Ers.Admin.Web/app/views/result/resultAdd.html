@@ -1,0 +1,64 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.resultForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.resultForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="examCategoryId" class="custom-label">Exam Category Type</label>
+                            <select name="examCategoryId" id="examCategoryId" class="form-control" ng-model="vm.result.examCategoryId" ng-options="option.value as option.text for option in vm.examCategories" required>
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.resultForm.examCategoryId.$error.required" class="help-block errormsg">Plaease select an option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="name" class="custom-label">Result Name</label>
+                            <input type="text" id="name" class="form-control custom-form-control" ng-model="vm.result.name" name="name" maxlength="250" required />
+                            <p ng-show="vm.resultForm.name.$error.required" class="help-block errormsg">Result name is required</p>
+                            <p ng-show="vm.resultForm.name.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="resultCode" class="custom-label">Result Code</label>
+                            <input type="text" id="resultCode" class="form-control custom-form-control" ng-model="vm.result.resultCode" name="resultCode" maxlength="6" required />
+                            <p ng-show="vm.resultForm.resultCode.$error.required" class="help-block errormsg">Result code is required</p>
+                            <p ng-show="vm.resultForm.resultCode.$error.maxlength" class="help-block errormsg">Maximum length 6 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="minGPA" class="custom-label">Minimum GPA</label>
+                            <input type="number" id="minGPA" class="form-control custom-form-control" ng-model="vm.result.minGPA" name="minGPA" required />
+                            <p ng-show="vm.resultForm.minGPA.$error.required" class="help-block errormsg">Minimum GPA is required</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="maxGPA" class="custom-label">Maximum GPA</label>
+                            <input type="number" id="maxGPA" class="form-control custom-form-control" ng-model="vm.result.maxGPA" name="maxGPA" required />
+                            <p ng-show="vm.resultForm.maxGPA.$error.required" class="help-block errormsg">Maximum GPA is required</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="description" class="custom-label">Description</label>
+                            <input type="text" id="description" class="form-control custom-form-control" ng-model="vm.result.description" name="description" maxlength="200" required />
+                            <p ng-show="vm.resultForm.description.$error.required" class="help-block errormsg">Description is required</p>
+                            <p ng-show="vm.resultForm.description.$error.maxlength" class="help-block errormsg">Maximum length 200 characters</p>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

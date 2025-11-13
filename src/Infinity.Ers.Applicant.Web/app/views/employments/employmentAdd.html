@@ -1,0 +1,104 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.employmentForm">
+                    <div class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.genderForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" " ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="employmentTypeId" class="custom-label">Employment Type</label>
+                            <select id="employmentTypeId" class="form-control" ng-model="vm.employment.employmentTypeId" name="employmentTypeId" ng-options="option.value as option.text for option in  vm.employmentTypes " min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.employmentForm.employmentTypeId.$error.required" class="help-block errormsg">Please select an Option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="companyName" class="custom-label"> Company Name</label>
+                            <input type="text" id="companyName" class="form-control custom-form-control" ng-model="vm.employment.companyName" name="companyName" maxlength="250" required />
+                            <p ng-show="vm.employmentForm.companyName.$error.required" class="help-block errormsg"> Company Name is required</p>
+                            <p ng-show="vm.employmentForm.companyName.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="companyLocation" class="custom-label">Company Location</label>
+                            <input type="text" id="companyLocation" name="companyLocation" class="form-control custom-form-control" ng-model="vm.employment.companyLocation" maxlength="250" required />
+                            <p ng-show="vm.employmentForm.companyLocation.$error.required" class="help-block errormsg">Company Location  is required</p>
+                            <p ng-show="vm.employmentForm.companyLocation.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="department" class="custom-label">Department</label>
+                            <input type="text" id="department" class="form-control custom-form-control" ng-model="vm.employment.department" name="department" maxlength="150" required />
+                            <p ng-show="vm.employmentForm.department.$error.required" class="help-block errormsg">Department is required</p>
+                            <p ng-show="vm.employmentForm.department.$error.maxlength" class="help-block errormsg">Maximum length 150 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="designation" class="custom-label">Designation</label>
+                            <input type="text" id="designation" class="form-control custom-form-control" ng-model="vm.employment.designation" name="designation" maxlength="250" required />
+                            <p ng-show="vm.employmentForm.designation.$error.required" class="help-block errormsg">Designation  is required</p>
+                            <p ng-show="vm.employmentForm.designation.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="responsibilities" class="custom-label">Responsibility</label>
+                            <input type="text" id="responsibilities" name="responsibilities" class="form-control custom-form-control" ng-model="vm.employment.responsibilities" maxlength="350" required />
+                            <p ng-show="vm.employmentForm.responsibilities.$error.required" class="help-block errormsg">Responsibility  is required</p>
+                            <p ng-show="vm.employmentForm.responsibilities.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="formDate" class="custom-label">Joining Date</label>
+                            <span class="input-group datepicker-bg">
+                                <input type="text" id="formDate" name="formDate" close-text="Close" class="form-control custom-form-control" uib-datepicker-popup="dd-MMM-yyyy" ng-model="vm.employment.formDate" is-open="vm.joiningDatePopUp.opened" alt-input-formats="altInputFormats" ng-required="true" />
+                                <span class="input-group-btn">
+                                    <button type="button" class="btn btn-default btn-datepicker" ng-click="vm.joiningDateOpen()"><i class="glyphicon glyphicon-calendar"></i></button>
+                                </span>
+                            </span>
+                            <span ng-show="vm.applicantForm.formDate.$error.required" class="help-block">Joining Date is required</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="toDate" class="custom-label">Resignation Date </label>
+                            &nbsp;<input type="checkbox" ng-click="vm.isContinue()" ng-model="vm.employment.isContinue" />&nbsp;<strong>Is Continue</strong>
+                            <span class="input-group datepicker-bg">
+                                <input type="text" id="toDate" ng-disabled="vm.employment.isContinue" name="toDate" close-text="Close" class="form-control custom-form-control" uib-datepicker-popup="dd-MMM-yyyy" ng-model="vm.employment.toDate" is-open="vm.resignDatePopUp.opened" datepicker-options="vm.ResignDateOptions" alt-input-formats="altInputFormats" />
+                                <span class="input-group-btn">
+                                    <button type="button" ng-disabled="vm.employment.isContinue" class="btn btn-default btn-datepicker" ng-click="vm.resignDateOpen()"><i class="glyphicon glyphicon-calendar"></i></button>
+                                </span>
+                            </span>
+                            <span ng-show="vm.applicantForm.toDate.$error.required" class="help-block">Date Of Birth is required</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="companyBusiness" class="custom-label">Company Business</label>
+                            <input type="text" id="companyBusiness" name="companyBusiness" class="form-control custom-form-control" ng-model="vm.employment.companyBusiness" maxlength="250" required />
+                            <p ng-show="vm.employmentForm.companyBusiness.$error.required" class="help-block errormsg">Responsibility  is required</p>
+                            <p ng-show="vm.employmentForm.companyBusiness.$error.maxlength" class="help-block errormsg">Maximum Character 250</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="salary" class="custom-label">Salary</label>
+                            <input type="text" min="2000" max="1000000" id="salary" name="salary" class="form-control custom-form-control" ng-model="vm.employment.salary" required />
+                            <p ng-show="vm.employmentForm.salary.$error.required" class="help-block errormsg">Salary is required</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

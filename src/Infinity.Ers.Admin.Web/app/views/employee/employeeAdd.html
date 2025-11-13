@@ -1,0 +1,201 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel">
+                <div class="panel-body">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.employeeForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                    <form name="vm.employeeForm">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="employeeRefId" class="custom-label">Auto ID</label>
+                                <input readonly="readonly" type="text" id="employeeRefId" class="form-control custom-form-control" ng-model="vm.employee.employeeRefId" name="employeeRefId" maxlength="8" required />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="name" class="custom-label">Name</label>
+                                <input type="text" id="name" class="form-control custom-form-control" ng-model="vm.employee.name" name="name" maxlength="50" required />
+                                <p ng-show="vm.employeeForm.name.$error.required" class="help-block errormsg">Employee name is required</p>
+                                <p ng-show="vm.employeeForm.name.$error.maxlength" class="help-block errormsg">Maximum character 50</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="fatherName" class="custom-label">Father Name</label>
+                                <input type="text" id="fatherName" class="form-control custom-form-control" ng-model="vm.employee.fatherName" name="fatherName" maxlength="50" required />
+                                <p ng-show="vm.employeeForm.fatherName.$error.required" class="help-block errormsg">Father name is required</p>
+                                <p ng-show="vm.employeeForm.fatherName.$error.maxlength" class="help-block errormsg">Maximum character 50</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="motherName" class="custom-label">Mother Name</label>
+                                <input type="text" id="motherName" class="form-control custom-form-control" ng-model="vm.employee.motherName" name="motherName" maxlength="50" required />
+                                <p ng-show="vm.employeeForm.motherName.$error.required" class="help-block errormsg">Mother name is required</p>
+                                <p ng-show="vm.employeeForm.motherName.$error.maxlength" class="help-block errormsg">Maximum character 50</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="genderId" class="custom-label">Gender</label>
+                                <select name="genderId" id="genderId" class="form-control" ng-model="vm.employee.genderId" ng-options="option.value as option.text for option in vm.genders" required>
+                                    <option value="">--Select Gender--</option>
+                                </select>
+                                <p ng-show="vm.employeeForm.genderId.$error.required" class="help-block errormsg">Please select Rank</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="dateOfBirth" class="custom-label">Birth Date</label>
+                                <span class="input-group datepicker-bg">
+                                    <input type="text" id="dateOfBirth" name="dateOfBirth" close-text="Close" class="form-control custom-form-control" uib-datepicker-popup="dd-MMM-yyyy" ng-model="vm.employee.dateOfBirth" is-open="vm.datePopup.opened" alt-input-formats="altInputFormats" ng-required="true" />
+                                    <span class="input-group-btn">
+                                        <button type="button" class="btn btn-default btn-datepicker" ng-click="vm.dateOpen()"><i class="glyphicon glyphicon-calendar"></i></button>
+                                    </span>
+                                </span>
+                                <p ng-show="vm.employeeForm.dateOfBirth.$error.required" class="help-block errormsg">Birth Date is required</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="joiningDate" class="custom-label">Join Date</label>
+                                <span class="input-group datepicker-bg">
+                                    <input type="text" id="joiningDate" name="joiningDate" close-text="Close" class="form-control custom-form-control" uib-datepicker-popup="dd-MMM-yyyy" ng-model="vm.employee.joiningDate" is-open="vm.joiningDatePopUp.opened" alt-input-formats="altInputFormats" />
+                                    <span class="input-group-btn">
+                                        <button type="button" class="btn btn-default btn-datepicker" ng-click="vm.joiningDateOpen()"><i class="glyphicon glyphicon-calendar"></i></button>
+                                    </span>
+                                </span>
+                                <p ng-show="vm.employeeForm.joiningDate.$error.required" class="help-block">Birth Date is required</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="nid" class="custom-label">NID</label>
+                                <input type="text" id="nid" class="form-control custom-form-control" ng-model="vm.employee.nid" name="nid" maxlength="50" />
+                                <p ng-show="vm.employeeForm.nid.$error.maxlength" class="help-block errormsg">Maximum character 50</p>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="religionId" class="custom-label">Religion</label>
+                                <select name="religionId" id="religionId" class="form-control" ng-model="vm.employee.religionId" ng-options="option.value as option.text for option in vm.religions" required>
+                                    <option value="">--Select Religion--</option>
+                                </select>
+                                <p ng-show="vm.employeeForm.religionId.$error.required" class="help-block errormsg">Select Religion</p>
+
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="phone" class="custom-label">Phone</label>
+                                <input type="text" id="phone" class="form-control custom-form-control" ng-model="vm.employee.phone" name="phone" maxlength="50" required />
+                                <p ng-show="vm.employeeForm.phone.$error.required" class="help-block errormsg">Phone number is required</p>
+                                <p ng-show="vm.employeeForm.phone.$error.maxlength" class="help-block errormsg">Maximum character 50</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="email" class="custom-label">Email</label>
+                                <input type="text" id="email" class="form-control custom-form-control" ng-model="vm.employee.email" name="email" maxlength="50" required />
+                                <p ng-show="vm.employeeForm.email.$error.required" class="help-block errormsg">Email is required</p>
+                                <p ng-show="vm.employeeForm.email.$error.maxlength" class="help-block errormsg">Maximum character 50</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="familyContact" class="custom-label">Family Contact</label>
+                                <input type="text" id="familyContact" class="form-control custom-form-control" ng-model="vm.employee.familyContact" name="familyContact" maxlength="50" required />
+                                <p ng-show="vm.employeeForm.familyContact.$error.required" class="help-block errormsg">Family Contact is required</p>
+                                <p ng-show="vm.employeeForm.familyContact.$error.maxlength" class="help-block errormsg">Maximum character 50</p>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="officePhone" class="custom-label">Office Phone</label>
+                                <input type="text" id="officePhone" class="form-control custom-form-control" ng-model="vm.employee.officePhone" name="officePhone" maxlength="50" />
+                                <p ng-show="vm.employeeForm.officePhone.$error.maxlength" class="help-block errormsg">Maximum character 50</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="cardId" class="custom-label">Card Id</label>
+                                <input type="text" id="cardId" class="form-control custom-form-control" ng-model="vm.employee.cardId" name="cardId" maxlength="50" required />
+                                <p ng-show="vm.employeeForm.cardId.$error.maxlength" class="help-block errormsg">Maximum character 50</p>
+                                <p ng-show="vm.employeeForm.cardId.$error.required" class="help-block errormsg">Card Id equired</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="officeCardNo" class="custom-label">Office Card Number</label>
+                                <input type="text" id="officeCardNo" class="form-control custom-form-control" ng-model="vm.employee.officeCardNo" name="officeCardNo" maxlength="50" required />
+                                <p ng-show="vm.employeeForm.officeCardNo.$error.maxlength" class="help-block errormsg">Maximum character 50</p>
+                                <p ng-show="vm.employeeForm.officeCardNo.$error.required" class="help-block errormsg">Employee Card No is required</p>
+                            </div>
+                        </div>
+
+
+
+
+
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="departmentId" class="custom-label">Department</label>
+                                <select name="departmentId" id="departmentId" class="form-control" ng-model="vm.employee.departmentId" ng-options="option.value as option.text for option in vm.departments" min="1" required>
+                                    <option value="">--Select Department--</option>
+                                </select>
+                                <p ng-show="vm.employeeForm.departmentId.$error.required" class="help-block errormsg">Select an Option</p>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="designationId" class="custom-label">Designation</label>
+                                <select name="designationId" id="designationId" class="form-control" ng-model="vm.employee.designationId" ng-options="option.value as option.text for option in vm.designations" min="1" required>
+                                    <option value="">--Select Designation--</option>
+                                </select>
+                                <p ng-show="vm.employeeForm.designationId.$error.required" class="help-block errormsg">Please select an Option</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="presentAddress" class="custom-label">Address(Present)</label>
+                                <textarea type="text" id="presentAddress" class="form-control custom-form-control" ng-model="vm.employee.presentAddress" name="presentAddress" maxlength="250" required />
+                                <p ng-show="vm.employeeForm.presentAddress.$error.required" class="help-block errormsg">PresentAddress is required</p>
+                                <p ng-show="vm.employeeForm.presentAddress.$error.maxlength" class="help-block errormsg">Maximum character 250</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="permanentAddress" class="custom-label">Address(Permanent)</label>
+                                <textarea type="text" id="permanentAddress" class="form-control custom-form-control" ng-model="vm.employee.permanentAddress" name="permanentAddress" maxlength="250" required />
+                                <p ng-show="vm.employeeForm.permanentAddress.$error.required" class="help-block errormsg">PermanentAddress is required</p>
+                                <p ng-show="vm.employeeForm.permanentAddress.$error.maxlength" class="help-block errormsg">Maximum character 250</p>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+

@@ -1,0 +1,32 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.boardForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.faqQuestionForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                   
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="question" class="custom-label">Question</label>
+                            <textarea type="text" id="question" class="form-control custom-form-control" ng-model="vm.faqQuestion.question" name="question" maxlength="450" required />
+                            <p ng-show="vm.faqQuestionForm.question.$error.required" class="help-block errormsg">Question is required</p>
+                            <p ng-show="vm.faqQuestionForm.question.$error.maxlength" class="help-block errormsg">Maximum length 450 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="remarks" class="custom-label">Remarks</label>
+                            <textarea type="text" id="remarks" class="form-control custom-form-control" ng-model="vm.faqQuestion.remarks" name="remarks" maxlength="300"/>
+                          <p ng-show="vm.faqQuestionForm.remarks.$error.maxlength" class="help-block errormsg">Maximum length 300 characters</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

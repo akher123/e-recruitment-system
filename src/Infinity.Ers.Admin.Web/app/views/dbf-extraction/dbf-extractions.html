@@ -1,0 +1,26 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="page-header">
+                    <h2 class="warning page-header-item">{{vm.title}}</h2>
+                </div>
+                <form name="vm.dbfForm">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="dbfId" class="custom-label">Database File</label>
+                            <select name="dbfId" id="dbfId" class="form-control" ng-model="vm.id" ng-options="option.value as option.text for option in vm.dbfList" min="1" required>
+                                <option value="">--Select One--</option>
+                            </select>
+                            <p ng-show="vm.dbfForm.dbfId.$error.required" class="help-block errormsg">Dbf Name is required</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <button type="button" class="btn custom-btn btn-info" style="margin-top: 25px;" ng-click="vm.downloadDbfExtractions()" ng-disabled="vm.dbfForm.$invalid">Download</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

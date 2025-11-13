@@ -1,0 +1,62 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="page-header">
+                    <h2 class="warning page-header-item">Education Board Data</h2>
+                    <button class="btn custom-btn custom-btn-primary pull-right" type="button" data-ng-click="vm.addBoardResult()"><span class="glyphicon glyphicon-user"></span> Add</button>
+                </div>
+                <div class="table-wrapper table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead>
+                            <tr>
+                                <th>SL</th>
+                                <th>Name</th>
+                                <th>Father's Name</th>
+                                <th>Mother's Name</th>
+                                <th style="width:100px;">DOB</th>
+                                <!--<th>Examination</th>
+                                <th>Board</th>
+                                <th>Group</th>-->
+                                <th>Roll</th>
+                                <th>Registration</th>
+                                <th>Result/GPA</th>
+                                <th>Year</th>
+                                <th style="width:100px;">Result Date</th>
+                                <th class="text-right"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="boardResult in vm.boardResults">
+                                <td>{{$index+1}}</td>
+                                <td>{{boardResult.name}}</td>
+                                <td>{{boardResult.fatherName}}</td>
+                                <td>{{boardResult.motherName}}</td>
+                                <td>{{boardResult.dateOfBirth| date:'dd-MMM-yy'}}</td>
+                                <!--<td>{{boardResult.examinationId}}</td>
+                                <td>{{boardResult.boardId}}</td>
+                                <td>{{boardResult.subjectId}}</td>-->
+                                <td>{{boardResult.roll}}</td>
+                                <td>{{boardResult.regNo}}</td>
+                                <td>{{boardResult.gpa}}</td>
+                                <td>{{boardResult.passingYear}}</td>
+                                <td>{{boardResult.resultPublishDate|date:'dd-MMM-yy'}}</td>
+                                <td class="text-right">
+                                    <a class="btn custom-btn btn-edit custom-btn-primary btn-xs" ng-click="vm.updateBoardResult(boardResult)"><span class="glyphicon glyphicon-edit" aria-hidden="true" title="Edit"></span></a>
+                                    <a class="btn custom-btn btn-delete btn-danger btn-xs" style="cursor:pointer" ng-confirmation-click="vm.deleteBoardResult(boardResult)"
+                                       ng-confirmation-message="Do you want to delete Board Result?"
+                                       ng-confirmation-title="Delete Board Result?"
+                                       ng-confirmation-yes-text="Yes"
+                                       ng-confirmation-cancel-text="No"><span class="glyphicon glyphicon-trash" aria-hidden="true" title="Delete Education Information"></span></a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+

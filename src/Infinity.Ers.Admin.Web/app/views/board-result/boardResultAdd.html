@@ -1,0 +1,155 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.boardResultForm">
+                    <div class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.boardResultForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="name" class="custom-label">Name</label>
+                            <input type="text" name="name" id="name" class="form-control" ng-model="vm.boardResult.name" minlength="4" maxlength="250" capitalize required />
+                            <p ng-show="vm.boardResultForm.name.$error.required" class="help-block errormsg">Name is required</p>
+                            <p ng-show="vm.boardResultForm.name.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="fatherName" class="custom-label">Father Name</label>
+                            <input type="text" name="fatherName" id="fatherName" class="form-control" ng-model="vm.boardResult.fatherName" maxlength="200" capitalize required />
+                            <p ng-show="vm.boardResultForm.fatherName.$error.required" class="help-block errormsg">Father Name is required</p>
+                            <p ng-show="vm.boardResultForm.fatherName.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="motherName" class="custom-label">Mother Name</label>
+                            <input type="text" name="motherName" id="motherName" class="form-control" ng-model="vm.boardResult.motherName" maxlength="200" capitalize required />
+                            <p ng-show="vm.boardResultForm.motherName.$error.required" class="help-block errormsg">Mother Name is required</p>
+                            <p ng-show="vm.boardResultForm.motherName.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+
+                    <!--<div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="dateOfBirth" class="custom-label">Date Of Birth</label>
+                            <span class="input-group datepicker-bg">
+                                <input type="text" id="dateOfBirth" name="dateOfBirth" close-text="Close" class="form-control custom-form-control" uib-datepicker-popup="dd-MMM-yyyy" ng-model="vm.boardResult.dateOfBirth" is-open="vm.dateOfBirthPopUp.opened" alt-input-formats="altInputFormats" ng-required="true" />
+                                <span class="input-group-btn">
+                                    <button type="button" class="btn btn-default btn-datepicker" ng-click="vm.dateOfBirthOpen()"><i class="glyphicon glyphicon-calendar"></i></button>
+                                </span>
+                            </span>
+                            <span ng-show="vm.boardResultForm.dateOfBirth.$error.required" class="help-block errormsg">Date of birth is required</span>
+                        </div>
+                    </div>-->
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="dateOfBirth" class="custom-label" style="display:block">Date Of Birth</label>
+                            <ng-combo-date-picker ng-min-date="1970-01-01" name="dateOfBirth" ng-required="true" ng-attrs-date='{"class": "form-control col-4-date-picker"}' ng-attrs-month='{"class": "form-control col-4-date-picker"}' ng-attrs-year='{"class": "form-control col-4-date-picker"}' ng-model="vm.boardResult.dateOfBirth" ng-order="dmy"></ng-combo-date-picker>
+                            <span ng-show="vm.boardResultForm.dateOfBirth.$error.required" class="help-block">Date Of Birth is required</span>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="examinationId" class="custom-label">Examination</label>
+                            <select name="examinationId" id="examinationId" class="form-control" ng-model="vm.boardResult.examinationId" ng-options="option.value as option.text for option in vm.examinations" min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.boardResultForm.examinationId.$error.required" class="help-block errormsg">Please select an Option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="boardId" class="custom-label">Board</label>
+                            <select name="boardId" id="boardId" class="form-control" ng-model="vm.boardResult.boardId" ng-options="option.value as option.text for option in vm.educationBoards" min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.boardResultForm.boardId.$error.required" class="help-block errormsg">Please select an Option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="subjectId" class="custom-label">Subject/Group</label>
+                            <select name="subjectId" id="subjectId" class="form-control" ng-model="vm.boardResult.subjectId" ng-options="option.value as option.text for option in vm.groups" min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.boardResultForm.subjectid.$error.required" class="help-block errormsg">Please select an Option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="roll" class="custom-label">Roll No.</label>
+                            <input type="text" id="roll" class="form-control custom-form-control" ng-model="vm.boardResult.roll" name="roll" maxlength="20" required />
+                            <p ng-show="vm.boardResultForm.roll.$error.required" class="help-block errormsg">Roll is required</p>
+                            <p ng-show="vm.boardResultForm.roll.$error.maxlength" class="help-block errormsg">Maximum length 20 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="regNo" class="custom-label">Registration No.</label>
+                            <input type="text" id="regNo" class="form-control custom-form-control" ng-model="vm.boardResult.regNo" name="regNo" maxlength="8" required />
+                            <p ng-show="vm.boardResultForm.regNo.$error.required" class="help-block errormsg">Registration No. is required</p>
+                            <p ng-show="vm.boardResultForm.regNo.$error.maxlength" class="help-block errormsg">Maximum length 8 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="resultId" class="custom-label">Result</label>
+                            <select name="resultId" id="resultId" class="form-control" ng-change="vm.showGPA(vm.boardResult.resultId)" ng-model="vm.boardResult.resultId" ng-options="option.value as option.text for option in vm.results" min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.boardResultForm.resultId.$error.required" class="help-block errormsg">Please select an Option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="gpa" class="custom-label">Gpa</label>
+                            <input type="number" min="0" max="5" id="gpa" class="form-control custom-form-control" ng-model="vm.boardResult.gpa" name="gpa" />
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="passingYear" class="custom-label">Passing Year</label>
+                            <select name="passingYear" id="passingYear" class="form-control" ng-model="vm.boardResult.passingYear" ng-options="option.value as option.text for option in vm.passingYears" min="1" required>
+                                <option value="">--Select Year--</option>
+                            </select>
+                            <p ng-show="vm.boardResultForm.passingYear.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="resultPublishDate" class="custom-label" style="display:block">Result Publish Date</label>
+                            <ng-combo-date-picker ng-min-date="1970-01-01" name="dateOfBirth" ng-required="true" ng-attrs-date='{"class": "form-control col-4-date-picker"}' ng-attrs-month='{"class": "form-control col-4-date-picker"}' ng-attrs-year='{"class": "form-control col-4-date-picker"}' ng-model="vm.boardResult.resultPublishDate" ng-order="dmy"></ng-combo-date-picker>
+                            <span ng-show="vm.boardResultForm.resultPublishDate.$error.required" class="help-block">Result Publish Date is required</span>
+                        </div>
+                    </div>
+
+                    <!--<div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="resultPublishDate" class="custom-label">Result Publish Date</label>
+                            <span class="input-group datepicker-bg">
+                                <input type="text" id="resultPublishDate" name="resultPublishDate" close-text="Close" class="form-control custom-form-control" uib-datepicker-popup="dd-MMM-yyyy" ng-model="vm.boardResult.resultPublishDate" is-open="vm.resultPublishDatePopUp.opened" alt-input-formats="altInputFormats" ng-required="true" />
+                                <span class="input-group-btn">
+                                    <button type="button" class="btn btn-default btn-datepicker" ng-click="vm.resultPublishDateOpen()"><i class="glyphicon glyphicon-calendar"></i></button>
+                                </span>
+                            </span>
+                            <span ng-show="vm.boardResultForm.resultPublishDate.$error.required" class="help-block errormsg">Result Publish Date is required</span>
+                        </div>
+                    </div>-->
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

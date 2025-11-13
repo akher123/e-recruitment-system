@@ -1,0 +1,328 @@
+﻿@model RegisterViewModel
+@{
+    /**/
+
+    ViewBag.Title = "Register";
+}
+
+<link href="~/Content/font-awesome.min.css" rel="stylesheet" />
+
+<style>
+    .custom-btn-primary {
+        color: #ffffff;
+        background-color: #3BBF38;
+        border-color: #89C541;
+    }
+
+        .custom-btn-primary:hover {
+            color: #ffffff;
+            background-color: #1C9C17;
+            border-color: #1E9019;
+        }
+
+    .form-control {
+        display: inline-block;
+    }
+
+    .logo {
+        display: inline-block;
+        margin: 0px auto 8px;
+        /*width: 40px;*/
+    }
+
+    input,
+    input::-webkit-input-placeholder {
+        font-size: 11px;
+        padding-top: 3px;
+    }
+
+    .main-login {
+        background-color: #fff;
+        /* shadows and rounded borders */
+        -moz-border-radius: 2px;
+        -webkit-border-radius: 2px;
+        border-radius: 2px;
+        -moz-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+        -webkit-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+        box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .main-center {
+        overflow: hidden;
+        margin-top: 30px;
+        margin: 0 auto;
+        max-width: 635px;
+        padding: 20px;
+    }
+
+    .login-button {
+        margin-top: 5px;
+    }
+
+    .login-register {
+        font-size: 14px;
+        text-align: center;
+    }
+
+        .login-register a:hover {
+            text-decoration: underline;
+        }
+
+    .form-min-height {
+        height: 55px;
+    }
+
+    .combo-date {
+        float: left;
+        display: block;
+        width: 33.33%;
+        height: 34px;
+        padding: 6px 12px;
+        font-size: 14px;
+        line-height: 1.42857143;
+        color: #555;
+        background-color: #fff;
+        background-image: none;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
+        box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
+        -webkit-transition: border-color ease-in-out .15s, -webkit-box-shadow ease-in-out .15s;
+        -o-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+        transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+        border-radius: 0;
+    }
+
+
+ 
+</style>
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    if (Model.ErrorMessage != null)
+    { <div class="row">
+            <div class="alert alert-danger">
+                <a href="#" class="close" data-dismiss="alert">&times;</a>
+                <strong>Error:</strong>
+                @Model.ErrorMessage
+            </div>
+        </div>
+    }
+
+    <div class="register-form" style="margin-top: 10px;">
+        <div class="container">
+            <div class="row main">
+                <div class="panel-heading">
+                    <div class="panel-title text-center">
+                        <a href="#">
+                            <img src="../../Content/images/BNSLogo.png" class="logo img-responsive" alt="LOGO">
+                        </a>
+                        <h4 class="title">
+                            Applicant Registration Form
+                        </h4>
+                    </div>
+                </div>
+                <div class="main-login main-center">
+                    <form class="form-horizontal" method="post" action="#">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="ssc-equivalent" class="cols-sm-2 control-label">SSC Equivalent</label>
+                                <div class="cols-sm-10">
+                                    <div class="input-group">
+                                        <span class="input-group-addon"><i class="fa fa-book" aria-hidden="true"></i></span>
+                                        @Html.DropDownListFor(x => x.EducationType, Model.ExaminationSelectListItem, "-Select-", new { @class = "form-control" })
+                                    </div>
+                                    @Html.ValidationMessageFor(m => m.EducationType, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="passing-year" class="cols-sm-2 control-label">Passing Year</label>
+                                <div class="cols-sm-10">
+                                    <div class="input-group">
+                                        <span class="input-group-addon"><i class="fa fa-calendar-check-o" aria-hidden="true"></i></span>
+                                        @Html.DropDownListFor(x => x.PassingYear, Model.YearSelectListItem, "-Select-", new { @class = "form-control" })
+                                    </div>
+                                    @Html.ValidationMessageFor(m => m.PassingYear, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="board" class="cols-sm-2 control-label">Board</label>
+                                <div class="cols-sm-10">
+                                    <div class="input-group">
+                                        <span class="input-group-addon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></span>
+                                        @Html.DropDownListFor(x => x.EducationBoard, Model.BoardSelectListItem, "-Select-", new { @class = "form-control" })
+                                    </div>
+                                    @Html.ValidationMessageFor(m => m.EducationBoard, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="roll-number" class="cols-sm-2 control-label">Roll Number</label>
+                                <div class="cols-sm-10">
+                                    <div class="input-group">
+                                        <span class="input-group-addon"><i class="fa fa-th" aria-hidden="true"></i></span>
+                                        @Html.TextBoxFor(m => m.RollNumber, new { @class = "form-control", @placeholder = "Enter your Roll Number" })
+                                    </div>
+                                    @Html.ValidationMessageFor(m => m.RollNumber, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="registration-number" class="cols-sm-2 control-label">Registration Number</label>
+                                <div class="cols-sm-10">
+                                    <div class="input-group">
+                                        <span class="input-group-addon"><i class="fa fa-th" aria-hidden="true"></i></span>
+                                        @Html.TextBoxFor(m => m.RegistrationNumber, new { @class = "form-control", @placeholder = "Enter Registration Number" })
+                                    </div>
+                                    @Html.ValidationMessageFor(m => m.RegistrationNumber, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="board" class="cols-sm-2 control-label">Date of Birth</label>
+                                <div class="cols-sm-10">
+                                    <div class="input-group">
+                                        <span class="input-group-addon"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+                                        @Html.HiddenFor(x => x.DateOfBirth, new { id = "dateOfBirth"})
+                                       
+                                    </div>
+                                    @Html.ValidationMessageFor(m => m.DateOfBirth, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12"></div>
+                        @*<div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="applicant-name" class="cols-sm-2 control-label">First Name</label>
+                                <div class="cols-sm-10">
+                                    <div class="input-group">
+                                        <span class="input-group-addon"><i class="fa fa-user" aria-hidden="true"></i></span>
+                                        @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control", @placeholder = "Enter First Name" })
+                                    </div>
+                                    @Html.ValidationMessageFor(m => m.FirstName, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="applicant-name" class="cols-sm-2 control-label">Last Name</label>
+                                <div class="cols-sm-10">
+                                    <div class="input-group">
+                                        <span class="input-group-addon"><i class="fa fa-user" aria-hidden="true"></i></span>
+                                        @Html.TextBoxFor(m => m.LastName, new { @class = "form-control", @placeholder = "Enter Last Name" })
+                                    </div>
+                                    @Html.ValidationMessageFor(m => m.LastName, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>*@
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.Email, new { @class = "cols-sm-2 control-label" })
+                                <div class="cols-sm-10">
+                                    <div class="input-group">
+                                        <span class="input-group-addon"><i class="fa fa-envelope fa" aria-hidden="true"></i></span>
+                                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", @placeholder = "Enter your Email" })
+                                    </div>
+                                    @Html.ValidationMessageFor(m => m.Email, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.PhoneNumber, new { @class = "cols-sm-2 control-label" })
+                                <div class="cols-sm-10 form-min-height">
+                                    <div class="input-group">
+                                        <span class="input-group-addon"><i class="fa fa-phone fa" aria-hidden="true"></i></span>
+                                        @Html.TextBoxFor(m => m.PhoneNumber, new { @class = "form-control", @placeholder = "Enter your Phone Number" })
+                                    </div>
+                                    @Html.ValidationMessageFor(m => m.PhoneNumber, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.Password, new { @class = "cols-sm-2 control-label" })
+                                <div class="cols-sm-10">
+                                    <div class="input-group">
+                                        <span class="input-group-addon"><i class="fa fa-lock fa-lg" aria-hidden="true"></i></span>
+                                        @Html.PasswordFor(m => m.Password, new { @class = "form-control", @placeholder = "Enter your Password" })
+                                    </div>
+                                    @Html.ValidationMessageFor(m => m.Password, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.ConfirmPassword, new { @class = "cols-sm-2 control-label" })
+                                <div class="cols-sm-10">
+                                    <div class="input-group">
+                                        <span class="input-group-addon"><i class="fa fa-lock fa-lg" aria-hidden="true"></i></span>
+                                        @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control", @placeholder = "Confirm your Password" })
+                                    </div>
+                                    @Html.ValidationMessageFor(m => m.ConfirmPassword, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <button type="submit" style="margin: 20px auto;width: 50%;" class="btn btn-lg btn-block custom-btn-primary" value="Register"><i class="fa fa-sign-in" aria-hidden="true"></i> Sign Up</button>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 login-register">
+                            <div class="form-group">
+                                <a href="@ViewBag.LogingUrl">Login</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-section">
+        <div class="row">
+            <div class="col-xs-12">
+                <p>
+                    
+                    <span class="pull-left" style="margin-left:5%">
+                        <img src="../../Images/BNSLogo.png" width="20" alt="">
+                    </span>
+                    <span class="footer-right-powered">Powered by </span><span class="footer-right-text">
+                        <img src="../../Images/InfinityLogo.png" width="17" alt="">
+                        Infinity Technology International Ltd
+                    </span>
+                    <span class="pull-right" style="margin-right:5%">
+                        <img src="../../Images/a2i.png" width="20" alt="">
+                    </span>
+               
+                </p>
+            </div>
+        </div>
+    </footer>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script type="text/javascript">
+       
+        $("#dateOfBirth").dateDropdowns({
+            displayFormat: "ymd",
+            required: true,
+            minYear: 1970,
+            daySuffixes: false,
+            dropdownClass: "combo-date"
+        });
+    </script>
+}

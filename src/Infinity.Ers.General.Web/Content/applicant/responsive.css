@@ -1,0 +1,102 @@
+﻿@media only screen and (min-width: 1200px) {
+
+    .header-wrapper {
+        margin: 7px 10px;
+    }
+        .header-wrapper .logo {
+            width: 30px;
+        }
+        .header-wrapper .logo-text {
+            padding-top: 2px;
+            font-size: 1.6em;
+        }
+        .header-wrapper .user-wrapper {
+            margin-top: 2px;
+        }
+            .header-wrapper .user-wrapper ul li a {
+                padding-right: 15px;
+                font-size: 1.1em;
+            }
+                .header-wrapper .user-wrapper ul li a img {
+                    width: 25px;
+                }
+
+}
+
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+
+    .header-wrapper {
+        margin: 7px 10px;
+    }
+        .header-wrapper .logo {
+            width: 30px;
+        }
+        .header-wrapper .logo-text {
+            padding-top: 2px;
+            font-size: 1.6em;
+        }
+        .header-wrapper .user-wrapper {
+            margin-top: 2px;
+        }
+            .header-wrapper .user-wrapper ul li a {
+                padding-right: 10px;
+                font-size: 0.9em;
+            }
+                .header-wrapper .user-wrapper ul li a img {
+                    width: 19px;
+                }
+
+}
+
+@media only screen and (min-width: 481px) and (max-width: 767px) {
+
+    .header-wrapper {
+        margin: 5px 0;
+    }
+        .header-wrapper .logo {
+            width: 40px;
+        }
+        .header-wrapper .logo-text {
+            padding-top: 3px;
+            font-size: 1.9em;
+        }
+        .header-wrapper .user-wrapper {
+            margin-top: 10px;
+            overflow: hidden;
+        }
+            .header-wrapper .user-wrapper ul li a {
+                padding-right: 20px;
+                font-size: 14px;
+            }
+                .header-wrapper .user-wrapper ul li a img {
+                    width: 19px;
+                }
+
+}
+
+@media only screen and (max-width: 480px) {
+
+    .header-wrapper {
+        margin: 5px 0;
+    }
+        .header-wrapper .logo {
+            width: 40px;
+        }
+        .header-wrapper .logo-text {
+            padding-top: 5px;
+            font-size: 1.9em;
+        }
+        .header-wrapper .user-wrapper {
+            margin-top: 10px;
+            overflow: hidden;
+        }
+            .header-wrapper .user-wrapper ul li a {
+                padding-right: 15px;
+                font-size: 14px;
+            }
+                .header-wrapper .user-wrapper ul li a img {
+                    width: 19px;
+                }
+
+}
+

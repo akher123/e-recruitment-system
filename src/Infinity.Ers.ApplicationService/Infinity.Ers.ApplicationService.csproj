@@ -1,0 +1,346 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9D1EB9D3-DAAC-46B0-BB30-6669CC7242E2}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Infinity.Ers.ApplicationService</RootNamespace>
+    <AssemblyName>Infinity.Ers.ApplicationService</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AutoMapper, Version=6.2.1.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoMapper.6.2.1\lib\net45\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=0.86.0.518, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <HintPath>..\packages\SharpZipLib.0.86.0\lib\20\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="LazyCache, Version=0.7.1.44, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\LazyCache.0.7.1.44\lib\net45\LazyCache.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=12.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportViewer.2015.Runtime.12.0.2.2402\lib\Microsoft.ReportViewer.Common.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=12.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportViewer.2015.Runtime.12.0.2.2402\lib\Microsoft.ReportViewer.ProcessingObjectModel.DLL</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WebForms, Version=12.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportViewer.2015.Runtime.12.0.2.2402\lib\Microsoft.ReportViewer.WebForms.DLL</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI, Version=2.3.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.3.0\lib\net40\NPOI.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OOXML, Version=2.3.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.3.0\lib\net40\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXml4Net, Version=2.3.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.3.0\lib\net40\NPOI.OpenXml4Net.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXmlFormats, Version=2.3.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.3.0\lib\net40\NPOI.OpenXmlFormats.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ActionLogService.cs" />
+    <Compile Include="AdminDashboardService.cs" />
+    <Compile Include="ApplicantDashboardService.cs" />
+    <Compile Include="ApplicantFileService.cs" />
+    <Compile Include="ApplicantResultService.cs" />
+    <Compile Include="ApplicantService.cs" />
+    <Compile Include="ApplicationStoreService.cs" />
+    <Compile Include="ApprovalDetailService.cs" />
+    <Compile Include="BasicSeatPlanService.cs" />
+    <Compile Include="BloodGroupService.cs" />
+    <Compile Include="BoardResultService.cs" />
+    <Compile Include="CircularDetailService.cs" />
+    <Compile Include="CircularExamCenterService.cs" />
+    <Compile Include="CircularService.cs" />
+    <Compile Include="CadreTypeService.cs" />
+    <Compile Include="DesignationService.cs" />
+    <Compile Include="EmployeeService.cs" />
+    <Compile Include="ExamInstituteService.cs" />
+    <Compile Include="FaqAnswerService.cs" />
+    <Compile Include="FaqQuestionService.cs" />
+    <Compile Include="FeedBackService.cs" />
+    <Compile Include="IActionLogService.cs" />
+    <Compile Include="IAdminDashboardService.cs" />
+    <Compile Include="IApplicantDashboardService.cs" />
+    <Compile Include="IApplicantResultService.cs" />
+    <Compile Include="IApprovalDetailService.cs" />
+    <Compile Include="IBasicSeatPlanService.cs" />
+    <Compile Include="IBoardResultService.cs" />
+    <Compile Include="ICircularExamCenterService.cs" />
+    <Compile Include="IDesignationService.cs" />
+    <Compile Include="IEmployeeService.cs" />
+    <Compile Include="IExamInstituteService.cs" />
+    <Compile Include="IFaqAnswerService.cs" />
+    <Compile Include="IFaqQuestionService.cs" />
+    <Compile Include="IFeedBackService.cs" />
+    <Compile Include="IMinistryService.cs" />
+    <Compile Include="INoticeDetailService.cs" />
+    <Compile Include="INoticeGroupService.cs" />
+    <Compile Include="INoticeSubGroupService.cs" />
+    <Compile Include="IPaymentProviderService.cs" />
+    <Compile Include="IPaymentService.cs" />
+    <Compile Include="ISeatPlanDetailService.cs" />
+    <Compile Include="IServiceFeeService.cs" />
+    <Compile Include="MinistryService.cs" />
+    <Compile Include="NoticeDetailService.cs" />
+    <Compile Include="NoticeGroupService.cs" />
+    <Compile Include="NoticeSubGroupService.cs" />
+    <Compile Include="PaymentProviderService.cs" />
+    <Compile Include="PaymentService.cs" />
+    <Compile Include="PscCircularTypeService.cs" />
+    <Compile Include="CountryService.cs" />
+    <Compile Include="EducationalQualificationService.cs" />
+    <Compile Include="EmploymentService.cs" />
+    <Compile Include="ExamSubjectService.cs" />
+    <Compile Include="GradeService.cs" />
+    <Compile Include="HandicappedService.cs" />
+    <Compile Include="IApplicantFileService.cs" />
+    <Compile Include="IApplicantService.cs" />
+    <Compile Include="IApplicationStoreService.cs" />
+    <Compile Include="IBloodGroupService.cs" />
+    <Compile Include="ICadreTypeService.cs" />
+    <Compile Include="IPscCircularTypeService.cs" />
+    <Compile Include="ICountryService.cs" />
+    <Compile Include="IEducationalQualificationService.cs" />
+    <Compile Include="IEmploymentService.cs" />
+    <Compile Include="IExamSubjectService.cs" />
+    <Compile Include="IGradeService.cs" />
+    <Compile Include="IHandicappedService.cs" />
+    <Compile Include="IMembershipService.cs" />
+    <Compile Include="IOrganizationService.cs" />
+    <Compile Include="IPostService.cs" />
+    <Compile Include="IPostSubGroupService.cs" />
+    <Compile Include="IPostSubjectService.cs" />
+    <Compile Include="IReligionService.cs" />
+    <Compile Include="IReportService.cs" />
+    <Compile Include="IResultService.cs" />
+    <Compile Include="ISubjectService.cs" />
+    <Compile Include="ITrainingService.cs" />
+    <Compile Include="MembershipService.cs" />
+    <Compile Include="OrganizationService.cs" />
+    <Compile Include="PostGroupService.cs" />
+    <Compile Include="DepartmentService.cs" />
+    <Compile Include="DistrictService.cs" />
+    <Compile Include="DivissionService.cs" />
+    <Compile Include="BoardService.cs" />
+    <Compile Include="EmploymentTypeService.cs" />
+    <Compile Include="EthnicGroupService.cs" />
+    <Compile Include="ExamCategoryService.cs" />
+    <Compile Include="ExaminationCenterService.cs" />
+    <Compile Include="ExaminationService.cs" />
+    <Compile Include="ExamTypeService.cs" />
+    <Compile Include="FreedomFighterService.cs" />
+    <Compile Include="GenderService.cs" />
+    <Compile Include="ICircularDetailService.cs" />
+    <Compile Include="ICircularService.cs" />
+    <Compile Include="IPostGroupService.cs" />
+    <Compile Include="IDepartmentService.cs" />
+    <Compile Include="IDistrictService.cs" />
+    <Compile Include="IDivissionService.cs" />
+    <Compile Include="IBoardService.cs" />
+    <Compile Include="IEmploymentTypeService.cs" />
+    <Compile Include="IEthnicGroupService.cs" />
+    <Compile Include="IExamCategoryService.cs" />
+    <Compile Include="IExaminationCenterService.cs" />
+    <Compile Include="IExaminationService.cs" />
+    <Compile Include="IExamTypeService.cs" />
+    <Compile Include="IFreedomFighterService.cs" />
+    <Compile Include="IGenderService.cs" />
+    <Compile Include="IUpazillaService.cs" />
+    <Compile Include="ModelMapper.cs" />
+    <Compile Include="PostService.cs" />
+    <Compile Include="PostSubGroupService.cs" />
+    <Compile Include="PostSubjectService.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReligionService.cs" />
+    <Compile Include="ReportService.cs" />
+    <Compile Include="SeatPlanDetailService.cs" />
+    <Compile Include="ServiceFeeService.cs" />
+    <Compile Include="SeviceModels\BasicSeatPlanModel.cs" />
+    <Compile Include="SeviceModels\BoardResultModel.cs" />
+    <Compile Include="SeviceModels\FaqAnswerModel.cs" />
+    <Compile Include="ResultService.cs" />
+    <Compile Include="SeviceModels\AddressModel.cs" />
+    <Compile Include="SeviceModels\ApplicantFileModel.cs" />
+    <Compile Include="SeviceModels\ApplicantModel.cs" />
+    <Compile Include="SeviceModels\ApplicantResultDetailModel.cs" />
+    <Compile Include="SeviceModels\ApplicantResultModel.cs" />
+    <Compile Include="SeviceModels\ApplicationDetailModel.cs" />
+    <Compile Include="SeviceModels\ApplicationStoreModel.cs" />
+    <Compile Include="SeviceModels\ApprovalDetailModel.cs" />
+    <Compile Include="SeviceModels\BloodGroupModel.cs" />
+    <Compile Include="SeviceModels\CadreTypeModel.cs" />
+    <Compile Include="SeviceModels\CircularDetailModel.cs" />
+    <Compile Include="SeviceModels\CircularExamCenterModel.cs" />
+    <Compile Include="SeviceModels\CircularModel.cs" />
+    <Compile Include="SeviceModels\DesignationModel.cs" />
+    <Compile Include="SeviceModels\EmployeeModel.cs" />
+    <Compile Include="SeviceModels\ExamInstituteModel.cs" />
+    <Compile Include="SeviceModels\FaqQuestionModel.cs" />
+    <Compile Include="SeviceModels\FeedBackModel.cs" />
+    <Compile Include="SeviceModels\MinistryModel.cs" />
+    <Compile Include="SeviceModels\NoticeDetailModel.cs" />
+    <Compile Include="SeviceModels\NoticeGroupModel.cs" />
+    <Compile Include="SeviceModels\NoticeSubGroupModel.cs" />
+    <Compile Include="SeviceModels\PaymentProviderModel.cs" />
+    <Compile Include="SeviceModels\ProcessorModel.cs" />
+    <Compile Include="SeviceModels\PscCircularTypeModel.cs" />
+    <Compile Include="SeviceModels\CountryModel.cs" />
+    <Compile Include="SeviceModels\DepartmentModel.cs" />
+    <Compile Include="SeviceModels\DistrictModel.cs" />
+    <Compile Include="SeviceModels\DivissionModel.cs" />
+    <Compile Include="SeviceModels\BoardModel.cs" />
+    <Compile Include="SeviceModels\EducationQualificationModel.cs" />
+    <Compile Include="SeviceModels\EmploymentModel.cs" />
+    <Compile Include="SeviceModels\EmploymentTypeModel.cs" />
+    <Compile Include="SeviceModels\EthnicGroupModel.cs" />
+    <Compile Include="SeviceModels\ExamCategoryModel.cs" />
+    <Compile Include="SeviceModels\ExaminationModel.cs" />
+    <Compile Include="SeviceModels\ExaminationCenterModel.cs" />
+    <Compile Include="SeviceModels\ExamSubjectModel.cs" />
+    <Compile Include="SeviceModels\ExamTypeModel.cs" />
+    <Compile Include="SeviceModels\FreedomFighterModel.cs" />
+    <Compile Include="SeviceModels\GenderModel.cs" />
+    <Compile Include="SeviceModels\GradeModel.cs" />
+    <Compile Include="SeviceModels\GroupModel.cs" />
+    <Compile Include="SeviceModels\HandicappedModel.cs" />
+    <Compile Include="IMaritalTypeService.cs" />
+    <Compile Include="SeviceModels\MaritalTypeModel.cs" />
+    <Compile Include="MaritalTypeService.cs" />
+    <Compile Include="SeviceModels\MembershipModel.cs" />
+    <Compile Include="SeviceModels\OrganizationModel.cs" />
+    <Compile Include="SeviceModels\PostGroupModel.cs" />
+    <Compile Include="SeviceModels\PostModel.cs" />
+    <Compile Include="SeviceModels\PostSubGroupModel.cs" />
+    <Compile Include="SeviceModels\PostSubjectModel.cs" />
+    <Compile Include="SeviceModels\ReligionModel.cs" />
+    <Compile Include="SeviceModels\ResultModel.cs" />
+    <Compile Include="SeviceModels\SeatPlanDetailModel.cs" />
+    <Compile Include="SeviceModels\ServiceFeeModel.cs" />
+    <Compile Include="SeviceModels\SubjectModel.cs" />
+    <Compile Include="SeviceModels\SureCashGetStatusModel.cs" />
+    <Compile Include="SeviceModels\TempResultModel.cs" />
+    <Compile Include="SeviceModels\TrainingModel.cs" />
+    <Compile Include="SeviceModels\UpazillaModel.cs" />
+    <Compile Include="SubjectService.cs" />
+    <Compile Include="TrainingService.cs" />
+    <Compile Include="UpazillaService.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+    <EmbeddedResource Include="Reports\BoardList.rdlc" />
+    <EmbeddedResource Include="Reports\CadreApplicationForm1.rdlc" />
+    <EmbeddedResource Include="Reports\circularReport.rdlc" />
+    <EmbeddedResource Include="Reports\PostList.rdlc" />
+    <EmbeddedResource Include="Reports\SubjectList.rdlc" />
+    <EmbeddedResource Include="Reports\UpazillaList.rdlc" />
+    <EmbeddedResource Include="Reports\PostSubjectList.rdlc" />
+    <EmbeddedResource Include="Reports\DivissionList.rdlc" />
+    <EmbeddedResource Include="Reports\ExamCategoryList.rdlc" />
+    <EmbeddedResource Include="Reports\FreedomFighterList.rdlc" />
+    <EmbeddedResource Include="Reports\GenderList.rdlc" />
+    <EmbeddedResource Include="Reports\GradeList.rdlc" />
+    <EmbeddedResource Include="Reports\NonCaddreApplicationForm.rdlc" />
+    <EmbeddedResource Include="Reports\EducationInstitute.rdlc" />
+    <EmbeddedResource Include="Reports\ApplicantResume2.rdlc" />
+    <EmbeddedResource Include="Reports\CadreAdmitCard2.rdlc" />
+    <EmbeddedResource Include="Reports\NonCadreAdmitCard3.rdlc" />
+    <EmbeddedResource Include="Reports\ApplicantResume.rdlc" />
+    <EmbeddedResource Include="Reports\ExamSubject.rdlc" />
+    <EmbeddedResource Include="Reports\ApplicantEliginlePostReport.rdlc" />
+    <EmbeddedResource Include="Reports\EmploymentType.rdlc" />
+    <EmbeddedResource Include="Reports\ResultList.rdlc" />
+    <EmbeddedResource Include="Reports\BloodGroup.rdlc" />
+    <EmbeddedResource Include="Reports\EthnicGroup.rdlc" />
+    <EmbeddedResource Include="Reports\Examination.rdlc" />
+    <EmbeddedResource Include="Reports\ExamType.rdlc" />
+    <EmbeddedResource Include="Reports\Handicapped.rdlc" />
+    <EmbeddedResource Include="Reports\Ministry.rdlc" />
+    <EmbeddedResource Include="Reports\Religion.rdlc" />
+    <EmbeddedResource Include="Reports\DistrictList.rdlc" />
+    <EmbeddedResource Include="Reports\UniversityList.rdlc" />
+    <EmbeddedResource Include="Reports\ExaminationCenterList.rdlc" />
+    <EmbeddedResource Include="Reports\OrganizationList.rdlc" />
+    <EmbeddedResource Include="Reports\BoardData.rdlc" />
+    <EmbeddedResource Include="Reports\CircularApplicationSummary.rdlc" />
+    <EmbeddedResource Include="Reports\PostWiseNonCaderApplicationReport.rdlc" />
+    <EmbeddedResource Include="Reports\SeatPlan.rdlc" />
+    <EmbeddedResource Include="Reports\CadreAdmitCard.rdlc" />
+    <EmbeddedResource Include="Reports\CadreApplicationForm.rdlc" />
+    <EmbeddedResource Include="Reports\NonCadreAdmitCard.rdlc" />
+    <EmbeddedResource Include="Reports\Center.rdlc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Infinity.Ers.Configuration\Infinity.Ers.Configuration.csproj">
+      <Project>{748102B5-6482-4C1B-B486-A4945FE8DDDC}</Project>
+      <Name>Infinity.Ers.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Infinity.Ers.Data.Core\Infinity.Ers.Data.Core.csproj">
+      <Project>{f8f2199b-026e-4200-a29c-4f035bf7e9cd}</Project>
+      <Name>Infinity.Ers.Data.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Infinity.Ers.Data\Infinity.Ers.Data.csproj">
+      <Project>{0f6dbe2f-4c7b-4b36-81a1-6dcfb61a0585}</Project>
+      <Name>Infinity.Ers.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Infinity.Ers.Payment\Infinity.Ers.Payment.csproj">
+      <Project>{bdcdc31c-3205-4d45-9270-97ef25b191de}</Project>
+      <Name>Infinity.Ers.Payment</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Infinity.Ers.Shared\Infinity.Ers.Shared.csproj">
+      <Project>{32f92eea-af33-46e8-af45-de4c401ac6a6}</Project>
+      <Name>Infinity.Ers.Shared</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

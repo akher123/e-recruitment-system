@@ -1,0 +1,66 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="page-header">
+                    <h2 class="warning page-header-item">Employment Information</h2>
+                    <button class="btn custom-btn custom-btn-primary pull-right" type="button" data-ng-click="vm.addEmployment()"><span class="glyphicon glyphicon-user"></span> Add</button>
+                </div>
+                <div class="table-wrapper table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead>
+                            <tr>
+                                <th>SL No</th>
+                                <th>Type</th>
+                                <th>Company</th>
+                                <th>Location</th>
+                                <th>Designation</th>
+                                <th>Responsibility</th>
+                                <th>Salary(BDT)</th>
+                                <th>From</th>
+                                <th>To</th>
+                                <th class="text-right"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="employment in vm.employments">
+                                <td>{{$index+1}}</td>
+                                <td>{{employment.employmentType.name}}</td>
+                                <td>{{employment.companyName}}</td>
+                                <td>{{employment.companyLocation}}</td>
+                                <td>{{employment.designation}}</td>
+                                <td>{{employment.responsibilities}}</td>
+                                <td>{{employment.salary}}</td>
+                                <td>{{employment.formDate|date:'dd-MMM-yy'}}</td>
+                                <td>{{employment.isContinue==true?"Continue": employment.toDate|date:'dd-MMM-yy'}}</td>
+                                <td class="text-right">
+                                    <a class="btn custom-btn btn-edit custom-btn-primary btn-xs" ng-click="vm.updateEmployment(employment)"><span class="glyphicon glyphicon-edit" aria-hidden="true" title="Edit"></span></a>
+                                    <a class="btn custom-btn btn-delete btn-danger btn-xs" style="cursor:pointer" ng-confirmation-click="vm.deleteEmployment(employment)"
+                                       ng-confirmation-message="Do you want to delete Employment ?"
+                                       ng-confirmation-title="Delete Employment ?"
+                                       ng-confirmation-yes-text="Yes"
+                                       ng-confirmation-cancel-text="No"><span class="glyphicon glyphicon-trash" aria-hidden="true" title="Delete Employment"></span></a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-striped">
+                        <tr>
+                            <td class="text-right" style="width: 75%;">
+                                Total Experience :
+                            </td>
+                            <td tex style="width: 25%;">
+                                {{vm.totalExperiance}}
+                            </td>
+                        </tr>
+                    </table>
+                    <div class="pagenation-wrapper" ng-if="vm.genders.length > 0">
+                        <ul uib-pagination items-per-page="vm.pageSize" total-items="vm.total" ng-change="vm.pageChanged()" ng-model="vm.pageNumber" max-size="5" class="pagination" boundary-link-numbers="true"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

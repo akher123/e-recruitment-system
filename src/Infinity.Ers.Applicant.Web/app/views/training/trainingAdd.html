@@ -1,0 +1,71 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.trainingForm">
+                    <div class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.trainingForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="trainingTitle" class="custom-label">Training Title</label>
+                            <input type="text" id="trainingTitle" class="form-control custom-form-control" ng-model="vm.training.trainingTitle" name="trainingTitle" maxlength="250" required />
+                            <p ng-show="vm.trainingForm.trainingTitle.$error.required" class="help-block errormsg"> Training Title is required</p>
+                            <p ng-show="vm.trainingForm.trainingTitle.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="topicsCovered" class="custom-label">Topics Covered</label>
+                            <input type="text" id="topicsCovered" class="form-control custom-form-control" ng-model="vm.training.topicsCovered" name="topicsCovered" maxlength="250" />
+                            <p ng-show="vm.trainingForm.topicsCovered.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="traingingYear" class="custom-label">Trainging Year</label>
+                            <select name="traingingYear" id="traingingYear" class="form-control" ng-model="vm.training.traingingYear" ng-options="option.value as option.text for option in vm.years" min="1" required>
+                                <option value="">--Select year--</option>
+                            </select>
+                            <p ng-show="vm.trainingForm.traingingYear.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="institute" class="custom-label">Institute</label>
+                            <input type="text" id="institute" name="institute" class="form-control custom-form-control" ng-model="vm.training.institute" maxlength="250" required />
+                            <p ng-show="vm.trainingForm.institute.$error.required" class="help-block errormsg">Institute name is required</p>
+                            <p ng-show="vm.trainingForm.institute.$error.maxlength" class="help-block errormsg">Maximum 250 length characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="address" class="custom-label">Location</label>
+                            <input type="text" id="address" name="address" class="form-control custom-form-control" ng-model="vm.training.address" maxlength="250" />
+                            <p ng-show="vm.trainingForm.address.$error.maxlength" class="help-block errormsg">Maximum 250 length characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="duration" class="custom-label">Duration</label>
+                            <input type="number" min="=0" max="500" id="duration" name="duration" class="form-control custom-form-control" ng-model="vm.training.duration" required />
+                            <p ng-show="vm.trainingForm.duration.$error.required" class="help-block errormsg">Duration is required</p>
+                            <p ng-show="vm.trainingForm.duration.$error.min" class="help-block errormsg"> Minimum Duration 0</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="durationType" class="custom-label">Duration Type</label>
+                            <select name="durationType" id="durationType" class="form-control" ng-model="vm.training.durationType" ng-options="option.value as option.text for option in vm.durationTypes" min="1" required>
+                                <option value="">--Select duration type--</option>
+                            </select>
+                            <p ng-show="vm.trainingForm.durationType.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,47 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="page-header">
+                    <h2 class="warning page-header-item">Non-Cadre Result</h2>
+                </div>
+                <div class="table-wrapper table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                
+                                <th>Circular Title</th>
+                                <th>Post</th>
+                                <th>Exam Type</th>
+
+                                <th>Registration No.</th>
+                                <th>Result</th>
+                                <th>Merit Serail</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="result in vm.results">
+                                <td>{{$index+1}}</td>
+                                <td>{{result.circularTitle}}</td>
+                                <td>{{result.postName}}</td>
+                                <td>{{result.examType}}</td>
+
+                                <td>{{result.regNo}}</td>
+                                <td>{{result.resultText}}</td>
+                                <td>{{result.meriteSl}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+

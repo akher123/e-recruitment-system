@@ -1,0 +1,41 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.genderForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.genderForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="name" class="custom-label"> Gender Name</label>
+                            <input type="text" id="name" class="form-control custom-form-control" ng-model="vm.gender.name" name="name" maxlength="250" required />
+                            <p ng-show="vm.genderForm.name.$error.required" class="help-block errormsg">Gender name is required</p>
+                            <p ng-show="vm.genderForm.name.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="genderCode" class="custom-label">Gender Code</label>
+                            <input type="text" id="genderCode" class="form-control custom-form-control" ng-model="vm.gender.genderCode" name="genderCode" maxlength="6" required />
+                            <p ng-show="vm.genderForm.genderCode.$error.required" class="help-block errormsg">Gender code is required</p>
+                            <p ng-show="vm.genderForm.genderCode.$error.maxlength" class="help-block errormsg">Maximum length 6 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="description" class="custom-label">Description</label>
+                            <textarea type="text" id="description" class="form-control custom-form-control" ng-model="vm.gender.description" name="description" maxlength="200" required />
+                            <p ng-show="vm.genderForm.description.$error.required" class="help-block errormsg">Description  is required</p>
+                            <p ng-show="vm.genderForm.description.$error.maxlength" class="help-block errormsg">Maximum length 200 characters </p>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

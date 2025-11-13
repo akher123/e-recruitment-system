@@ -1,0 +1,54 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="page-header">
+                    <h2 class="warning page-header-item">{{vm.title}}</h2>
+                </div>
+                <form name="vm.ministryForm">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="name" class="custom-label">Ministry Name</label>
+                            <input type="text" id="name" class="form-control custom-form-control" ng-model="vm.ministry.name" name="name" maxlength="50" required />
+                            <p class="help-block errormsg" ng-show="vm.ministryForm.name.$error.required">Ministry name is required</p>
+                            <p ng-show="vm.ministryForm.name.$error.maxlength" class="help-block errormsg">Maximum character 50</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="code" class="custom-label">Ministry Code</label>
+                            <input type="text" id="code" class="form-control custom-form-control" ng-model="vm.ministry.code" name="code" maxlength="5" required />
+                            <p class="help-block errormsg" ng-show="vm.ministryForm.code.$error.required">Ministry code is required</p>
+                            <p ng-show="vm.ministryForm.code.$error.maxlength" class="help-block errormsg">Maximum character 5</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label>Ministry Type</label>
+                            <div class="form-control">
+                                <label class="radio-inline">
+                                    <input type="radio" name="mTypeId" value="1" ng-model="vm.ministry.mTypeId"> BCS
+                                </label>
+                                <label class="radio-inline">
+                                    <input type="radio"  checked="checked" name="mTypeId" value="2" ng-model="vm.ministry.mTypeId"> NO Cadre
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="description" class="custom-label">Description</label>
+                            <textarea type="text" id="description" class="form-control custom-form-control" ng-model="vm.ministry.description" name="description" maxlength="150" required />
+                            <p ng-show="vm.ministryForm.description.$error.required" class="help-block errormsg">Description  is required</p>
+                            <p ng-show="vm.ministryForm.description.$error.maxlength" class="help-block errormsg">Maximum Character 150</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">
+                        <button type="button" class="btn custom-btn btn-info" ng-click="vm.save()" ng-disabled="vm.ministryForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

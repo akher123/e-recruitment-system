@@ -1,0 +1,47 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.feedBackForm">
+                    <div class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">Feed Back</h2>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <textarea type="text" id="message" class="form-control custom-form-control" ng-model="vm.feedBack.message" name="message" maxlength="350" placeholder="Feedback" required />
+                            <p ng-show="vm.feedBackForm.message.$error.required" class="help-block errormsg">Feedback message is required</p>
+                            <p ng-show="vm.feedBackForm.message.$error.maxlength" class="help-block errormsg">Maximum length 350 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="form-group">
+                            <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.feedBackForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span>Submit</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="row" ng-show="vm.feedBacks.length>0">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="table-wrapper table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead>
+                            <tr>
+                                <td><b>Message</b></td>
+                                <td><b>Time</b></td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="feedBack in vm.feedBacks">
+                                <td>{{feedBack.message}}</td>
+                                <td>{{feedBack.date | date:'dd-MMM-yyyy HH:mm:ss'}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

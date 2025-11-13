@@ -1,0 +1,58 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.noticeSubGroupForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.noticeGroupSubForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="noticeGroupId" class="custom-label">Notice</label>
+                            <select name="noticeGroupId" id="noticeGroupId" class="form-control" ng-model="vm.noticeSubGroup.noticeGroupId" ng-options="option.value as option.text for option in vm.noticeGroups" min="1" required>
+                                <option value="">--Select option--</option>
+                            </select>
+                            <p ng-show="vm.noticeSubGroupForm.noticeGroupId.$error.required" class="help-block errormsg">Please select an Option</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="ntcSgTitle" class="custom-label">Title</label>
+                            <input type="text" id="ntcSgTitle" class="form-control custom-form-control" ng-model="vm.noticeSubGroup.ntcSgTitle" name="ntcSgTitle" maxlength="250" required />
+                            <p ng-show="vm.noticeSubGroupForm.ntcSgTitle.$error.required" class="help-block errormsg">Title is required</p>
+                            <p ng-show="vm.noticeSubGroupForm.ntcSgTitle.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="orderId" class="custom-label">Serial Number</label>
+                            <input type="text" id="orderId" class="form-control custom-form-control" ng-model="vm.noticeSubGroup.orderId" name="orderId" required />
+                            <p ng-show="vm.noticeSubGroupForm.orderId.$error.required" class="help-block errormsg">Order Number is required</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="remarks" class="custom-label">Description</label>
+                            <textarea type="text" id="remarks" class="form-control custom-form-control" ng-model="vm.noticeSubGroup.remarks" name="remarks" maxlength="200" required />
+                            <p ng-show="vm.noticeSubGroupForm.remarks.$error.required" class="help-block errormsg">Description  is required</p>
+                            <p ng-show="vm.noticeSubGroupForm.remarks.$error.maxlength" class="help-block errormsg">Maximum length 200 characters </p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <div class="checkbox">
+                                <label><input type="checkbox" ng-model="vm.noticeSubGroup.isActive">Active</label>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,31 @@
+﻿<div class="container">
+    <div class="row equal-panels">
+        <div class="col-md-12">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <span> {{vm.noticeDetails[0].noticeSubGroup.ntcSgTitle}}</span>
+                </div>
+                <div class="panel-body">
+                    <div class="table-wrapper table-responsive">
+                        <table class="table table-hover table-striped tab-content tab-pane">
+                            <thead>
+                                <tr>
+                                    <th>SL No</th>
+                                    <th>Title</th>
+                                    <th>File Download</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="noticeDetail in vm.noticeDetails">
+                                    <td>{{$index+1}}</td>
+                                    <td>{{noticeDetail.noticeTitle}}</td>
+                                    <td><a ng-if="noticeDetail.fileName!=null" class="btn custom-btn btn-edit custom-btn-primary btn-xs" ng-click="vm.downloadNoticeFile(noticeDetail)"><i class="fa fa-file" aria-hidden="true" title="File"></i></a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

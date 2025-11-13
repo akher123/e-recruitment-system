@@ -1,0 +1,76 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.circularDetailForm">
+                    <div class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.circularDetailForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="postId" class="custom-label">Name of Post</label>
+                            <angucomplete-alt id="postId"
+                                              placeholder="Search Post"
+                                              pause="400"
+                                              maxlength="300"
+                                              minlength="3"
+                                              selected-object="vm.selected"
+                                              remote-url="{{vm.remoteUrl}}"
+                                              remote-url-data-field="result"
+                                              title-field="text"
+                                              match-class="highlight"
+                                              field-required="true"
+                                              input-name="postId"
+                                              override-suggestions="true"
+                                              auto-match="true"
+                                              text-no-results="Post Not Found"
+                                              input-class="form-control form-control-small" />
+                            <p ng-show="vm.circularDetailForm.postId.$error.required" class="help-block errormsg">Post is required</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="numberOfPost" class="custom-label">Number of Vacancies</label>
+                            <input type="text" id="numberOfPost" class="form-control custom-form-control" ng-model="vm.circularDetail.numberOfPost" name="numberOfPost" required />
+                            <p ng-show="vm.circularDetailForm.numberOfPost.$error.required" class="help-block errormsg">Number of post is required</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="generalFee" class="custom-label">Fees for General</label>
+                            <input type="text" id="generalFee" class="form-control custom-form-control" ng-model="vm.circularDetail.generalFee" name="generalFee" required />
+                            <p ng-show="vm.circularDetailForm.generalFee.$error.required" class="help-block errormsg">General fee is required</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="specialFee" class="custom-label">Fees for Special(Ethinic Minority, Handicapped etc..)</label>
+                            <input type="text" id="specialFee" class="form-control custom-form-control" ng-model="vm.circularDetail.specialFee" name="specialFee" required />
+                            <p ng-show="vm.circularDetailForm.specialFee.$error.required" class="help-block errormsg">Special fee is required</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="refNo" class="custom-label"> Reference No</label>
+                            <input type="text" id="refNo" class="form-control custom-form-control" ng-model="vm.circularDetail.refNo" name="refNo" ng-maxlength="250" required />
+                            <p ng-show="vm.circularDetailForm.refNo.$error.required" class="help-block errormsg">Reference No  is required</p>
+                            <p ng-show="vm.circularDetailForm.refNo.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="description" class="custom-label">Description</label>
+                            <textarea type="text" id="description" class="form-control custom-form-control" ng-model="vm.circularDetail.description" name="description" ng-maxlength="250" required />
+                            <p ng-show="vm.circularDetailForm.description.$error.required" class="help-block errormsg">Description  is required</p>
+                            <p ng-show="vm.circularDetailForm.description.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

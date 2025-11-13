@@ -1,0 +1,55 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.gradeForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.gradeForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="gradeName" class="custom-label">Grade Name</label>
+                            <input type="text" id="gradeName" class="form-control custom-form-control" ng-model="vm.grade.gradeName" name="gradeName" maxlength="250" required />
+                            <p ng-show="vm.gradeForm.gradeName.$error.required" class="help-block errormsg">Grade name is required</p>
+                            <p ng-show="vm.gradeForm.gradeName.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="gradeCode" class="custom-label">Grade Code</label>
+                            <input type="text" id="gradeCode" class="form-control custom-form-control" ng-model="vm.grade.gradeCode" name="gradeCode" maxlength="6" required />
+                            <p ng-show="vm.gradeForm.gradeCode.$error.required" class="help-block errormsg">Grade code is required</p>
+                            <p ng-show="vm.gradeForm.gradeCode.$error.maxlength" class="help-block errormsg">Maximum length 6 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="basicSalary" class="custom-label">Basic Salary</label>
+                            <input id="basicSalary" class="form-control custom-form-control" ng-model="vm.grade.basicSalary" name="basicSalary" maxlength="12" required />
+                            <p ng-show="vm.gradeForm.basicSalary.$error.required" class="help-block errormsg">Basic salary is required</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="grossSalary" class="custom-label">Gross Salary</label>
+                            <input id="grossSalary" class="form-control custom-form-control" ng-model="vm.grade.grossSalary" name="grossSalary" maxlength="12" required />
+                            <p ng-show="vm.gradeForm.grossSalary.$error.required" class="help-block errormsg">Gross salary is required</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="description" class="custom-label">Description</label>
+                            <textarea type="text" id="description" class="form-control custom-form-control" ng-model="vm.grade.description" name="description" maxlength="200" required />
+                            <p ng-show="vm.gradeForm.description.$error.required" class="help-block errormsg">Description  is required</p>
+                            <p ng-show="vm.gradeForm.description.$error.maxlength" class="help-block errormsg">Maximum length 200 characters</p>
+                        </div>
+                    </div>
+                   
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html ng-app="app" ng-controller="LayoutCtrl">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>{siteName}</title>
+    <link href="https://fonts.googleapis.com/css?family=Oxygen:300,400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700,800" rel="stylesheet">
+    <link href="../../Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="../../Content/font-awesome.min.css" rel="stylesheet" />
+    <link href="../../Content/site-login.css" rel="stylesheet" />
+</head>
+
+<body lang="en">
+    <div class="login-section">
+        <div class="login-wrapper">
+            <div class="login-form">
+                <a href="">
+                    <img src="../../Content/images/BNSLogo.png" class="logo img-responsive" alt="LOGO">
+                </a>
+                <div class="row" ng-show="model.errorMessage">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="alert alert-danger">
+                            <a href="#" class="close" data-dismiss="alert">&times;</a>
+                            <strong>Error:</strong>
+                            {{model.errorMessage}}
+                        </div>
+                    </div>
+                </div>
+                <form method="post" name="loginForm" role="login" action="{{model.loginUrl}}">
+                    <anti-forgery-token token="model.antiForgery"></anti-forgery-token>
+                    <div class="form-group">
+                        <input type="text" id="username" name="username" class="form-control input-md" ng-model="model.username" placeholder="Phone or Email" maxlength="100" autocomplete="off" required />
+                        <span class="help-block" ng-show="loginForm.username.$touched && loginForm.username.$invalid && loginForm.username.$error.required">You can't leave this empty.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="password" id="password" name="password" ng-model="model.password" class="form-control input-md" placeholder="Password" minlength="6" autocomplete="off" required />
+                        <span class="help-block" ng-show="loginForm.password.$touched && loginForm.password.$error.required && loginForm.password.$invalid">Use at least 8 characters.</span>
+                    </div>
+                    <!--<div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" value="None" id="checkbox" name="checkbox" ng-model="model.allowRememberMe" />
+                            <label for="checkbox" class="checkbox-label-checkbox"></label>
+                            <label class="custom-label checkbox-label" for="checkbox">Remember me</label>
+                        </div>
+                    </div>-->
+
+                    <div class="form-group">
+                        <button type="submit" ng-disabled="loginForm.$invalid" class="btn btn-md custom-btn-primary btn-block"><i class="fa fa-sign-in" aria-hidden="true"></i> Log in</button>
+                    </div>
+
+                    <div class="log-create" ng-repeat="link in model.additionalLinks">
+                        <a ng-if="link.text =='Register'" style="color:white;text-decoration:none;margin-bottom:10px;" class="btn btn-md btn-primary btn-block" ng-href="{{link.href}}"><i class="fa fa-user-plus" aria-hidden="true"></i> {{link.text}}</a>
+                        
+                        <a ng-if="link.text !='Register'" style="color:#9370DB" ng-href="{{link.href}}">{{link.text}}</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <footer class="footer-section">
+            <div class="row">
+                <div class="col-xs-12">
+                    <p>
+                        <span class="pull-left" style="margin-left:5%">
+                            <img src="../../Images/BNSLogo.png" width="20" alt="">
+                        </span>
+                        <span class="footer-right-powered">Powered by </span><span class="footer-right-text">
+                            <img src="../../Images/InfinityLogo.png" width="17" alt="">
+                            Infinity Technology International Ltd
+                        </span>
+                        <span class="pull-right" style="margin-right:5%">
+                            <img src="../../Images/a2i.png" width="20" alt="">
+                        </span>
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script id='modelJson' type='application/json'>
+        {model}
+    </script>
+    <script src="../../Scripts/jquery-3.2.1.min.js"></script>
+    <script src="../../Scripts/bootstrap.min.js"></script>
+    <script src="../../Scripts/angular.min.js"></script>
+    <script src="../../Scripts/encoder.min.js"></script>
+    <script src="./../Scripts/app/app.js"></script>
+</body>
+</html>
+

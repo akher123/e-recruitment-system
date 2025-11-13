@@ -1,0 +1,34 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="page-header">
+                    <h2 class="warning page-header-item">{{vm.title}}</h2>
+                </div>
+                <form name="vm.reportForm">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="reportId" class="custom-label">Report</label>
+                            <select name="reportId" id="reportId" class="form-control" ng-model="vm.report.reportId" ng-options="option.value as option.text for option in vm.reports" min="1" required>
+                                <option value="">--Select Report--</option>
+                            </select>
+                            <p ng-show="vm.reportForm.reportId.$error.required" class="help-block errormsg">Report is required</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="format" class="custom-label">Report Type</label>
+                            <select name="format" id="format" class="form-control" ng-model="vm.format" ng-options="option.value as option.text for option in vm.formats" min="1" required>
+                                <option value="">--Select Report Type--</option>
+                            </select>
+                            <p ng-show="vm.reportForm.format.$error.required" class="help-block errormsg">Report Type is required</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">
+                        <button type="button" class="btn custom-btn btn-info" ng-click="vm.downloadReport(vm.report.reportId,vm.format)" ng-disabled="vm.reportForm.$invalid">Download</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

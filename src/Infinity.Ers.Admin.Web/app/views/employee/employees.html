@@ -1,0 +1,67 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="page-header">
+                    <h2 class="warning page-header-item">{{vm.title}}</h2>
+                    <button class="btn custom-btn custom-btn-primary pull-right" type="button" data-ng-click="vm.addEmployee()"><span class="glyphicon glyphicon-user"></span>{{vm.buttonText}}</button>
+                </div>
+                <div class="table-wrapper table-responsive">
+                    <table class="table table-hover table-striped">
+                        <tbody>
+                            <tr>
+                                <td style="font-weight:bold">Ref ID</td>
+                                <td>{{vm.employee.employeeRefId}}</td>
+                                <td style="font-weight:bold">Card No</td>
+                                <td>{{vm.employee.officeCardNo}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Name</td>
+                                <td>{{vm.employee.name}}</td>
+                                <td style="font-weight:bold">Mother's Name</td>
+                                <td>{{vm.employee.motherName}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Father's Name</td>
+                                <td>{{vm.employee.fatherName}}</td>
+                                <td style="font-weight:bold">National ID</td>
+                                <td>{{vm.employee.nid}}</td>
+                            </tr>
+
+                            <tr>
+                                <td style="font-weight:bold">Gender</td>
+                                <td>{{vm.employee.gender.name}}</td>
+                                <td style="font-weight:bold">Date Of Birth</td>
+                                <td>{{vm.employee.dateOfBirth| date:'dd-MMM-yyyy'}}(Age :{{vm.employee.age}})</td>
+                            </tr>
+
+                            <tr>
+
+                                <td style="font-weight:bold">Phone</td>
+                                <td>{{vm.employee.phone}}</td>
+                                <td style="font-weight:bold">Email</td>
+                                <td>{{vm.employee.email}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Department</td>
+                                <td>{{vm.employee.department.name}}</td>
+                                <td style="font-weight:bold">Designation</td>
+                                <td>{{vm.employee.designation.name}}</td>
+                            </tr>
+                          
+                            <tr>
+                                <td style="font-weight:bold">Permanent Address</td>
+                                <td>{{vm.employee.permanentAddress}}</td>
+                                <td style="font-weight:bold">Present Address</td>
+                                <td>{{vm.employee.presentAddress}}</td>
+
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <br />
+         
+            </div>
+        </div>
+    </div>
+</div>

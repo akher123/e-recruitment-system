@@ -1,0 +1,50 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.cadreTypeForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.cadreTypeForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="circularTypeId" class="custom-label">Circular Type</label>
+                            <select name="circularTypeId" id="circularTypeId" class="form-control" ng-model="vm.cadreType.circularTypeId" ng-options="option.value as option.text for option in vm.circularTypes" required>
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.cadreTypeForm.circularTypeId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="name" class="custom-label">Cadre Type Name</label>
+                            <input type="text" id="name" class="form-control custom-form-control" ng-model="vm.cadreType.name" name="name" maxlength="50" required />
+                            <p ng-show="vm.cadreTypeForm.name.$error.required" class="help-block errormsg">CadreType Name is required</p>
+                            <p ng-show="vm.cadreTypeForm.name.$error.maxlength" class="help-block errormsg">Maximum length 50 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="code" class="custom-label">Code</label>
+                            <input type="text" id="code" class="form-control custom-form-control" ng-model="vm.cadreType.code" name="code" maxlength="6" required />
+                            <p ng-show="vm.cadreTypeForm.code.$error.required" class="help-block errormsg">CadreType Code is required</p>
+                            <p ng-show="vm.cadreTypeForm.code.$error.maxlength" class="help-block errormsg">Maximum length 6 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="description" class="custom-label">Description</label>
+                            <input type="text" id="description" class="form-control custom-form-control" ng-model="vm.cadreType.description" name="description" maxlength="150" required />
+                            <p ng-show="vm.cadreTypeForm.description.$error.required" class="help-block errormsg">Descriptione is required</p>
+                            <p ng-show="vm.cadreTypeForm.description.$error.maxlength" class="help-block errormsg">Maximum length 150 characters </p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

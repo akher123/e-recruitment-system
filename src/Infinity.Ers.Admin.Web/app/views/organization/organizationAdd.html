@@ -1,0 +1,70 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.organizationForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.organizationForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="orgName" class="custom-label"> Organization Name</label>
+                            <input type="text" id="orgName" class="form-control custom-form-control" ng-model="vm.organization.orgName" name="orgName" maxlength="250" required />
+                            <p ng-show="vm.organizationForm.orgName.$error.required" class="help-block errormsg">Organization name is required</p>
+                            <p ng-show="vm.organizationForm.orgName.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="orgCode" class="custom-label">Organization Code</label>
+                            <input type="text" id="orgCode" class="form-control custom-form-control" ng-model="vm.organization.orgCode" name="orgCode" maxlength="6" required />
+                            <p ng-show="vm.organizationForm.orgCode.$error.required" class="help-block errormsg">Organization code is required</p>
+                            <p ng-show="vm.organizationForm.orgCode.$error.maxlength" class="help-block errormsg">Maximum length 6 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="address" class="custom-label">Address</label>
+                            <input type="text" id="address" class="form-control custom-form-control" ng-model="vm.organization.address" name="address" maxlength="250" required />
+                            <p ng-show="vm.organizationForm.address.$error.required" class="help-block errormsg">Address  is required</p>
+                            <p ng-show="vm.organizationForm.address.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="email" class="custom-label">Email</label>
+                            <input type="text" id="email" class="form-control custom-form-control" ng-model="vm.organization.email" name="email" maxlength="50" required />
+                            <p ng-show="vm.organizationForm.email.$error.required" class="help-block errormsg">Email is required</p>
+                            <p ng-show="vm.organizationForm.email.$error.maxlength" class="help-block errormsg">Maximum length 50 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="telephone" class="custom-label">Telephone</label>
+                            <input type="text" id="telephone" class="form-control custom-form-control" ng-model="vm.organization.telephone" name="telephone" maxlength="50" />
+                            <p ng-show="vm.organizationForm.telephone.$error.maxlength" class="help-block errormsg">Maximum length 50 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="mobile" class="custom-label">Mobile</label>
+                            <input type="text" id="mobile" class="form-control custom-form-control" ng-model="vm.organization.mobile" name="mobile" maxlength="50" />
+                            <p ng-show="vm.organizationForm.mobile.$error.maxlength" class="help-block errormsg">Maximum length 50 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="webSite" class="custom-label">WebSite</label>
+                            <input type="text" id="webSite" class="form-control custom-form-control" ng-model="vm.organization.webSite" name="webSite" maxlength="50" />   
+                            <p ng-show="vm.organizationForm.webSite.$error.maxlength" class="help-block errormsg">Maximum length 50 characters</p>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

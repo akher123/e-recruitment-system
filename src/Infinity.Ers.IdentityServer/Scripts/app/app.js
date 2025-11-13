@@ -1,0 +1,87 @@
+﻿/*
+ * Copyright (c) Dominick Baier, Brock Allen.  All rights reserved.
+ * see license
+ */
+
+window.identityServer = (function () {
+    "use strict";
+    //$(".navbar").hide();
+    var identityServer = {
+        getModel: function () {
+            var modelJson = document.getElementById("modelJson");
+            var encodedJson = '';
+            if (typeof (modelJson.textContent) !== undefined) {
+                encodedJson = modelJson.textContent;
+            } else {
+                encodedJson = modelJson.innerHTML;
+            }
+            var json = Encoder.htmlDecode(encodedJson);
+            var model = JSON.parse(json);
+            if (model.errorMessage == "Phonenumber Not Confirmed") {
+                window.location = "http://114.134.95.236:24116/core/authentication/verify-phone-number";
+            }
+
+            return model;
+
+
+        }
+    };
+
+    return identityServer;
+})();
+
+(function () {
+    "use strict";
+
+    (function () {
+        var app = angular.module("app", []);
+
+        app.controller("LayoutCtrl", function ($scope, Model) {
+            $scope.model = Model;
+            //alert(JSON.stringify(Model));
+            
+            $scope.date = new Date();
+        });
+
+        app.directive("antiForgeryToken", function () {
+            return {
+                restrict: 'E',
+                replace: true,
+                scope: {
+                    token: "="
+                },
+                template: "<input type='hidden' name='{{token.name}}' value='{{token.value}}'>"
+            };
+        });
+
+        app.directive("focusIf", function ($timeout) {
+            return {
+                restrict: 'A',
+                scope: {
+                    focusIf:'='
+                },
+                link: function (scope, elem, attrs) {
+                    if (scope.focusIf) {
+                        $timeout(function () {
+                            elem.focus();
+                        }, 100);
+                    }
+                }
+            };
+        });
+    })();
+
+    (function () {
+        var model = identityServer.getModel();
+        angular.module("app").constant("Model", model);
+        if (model.autoRedirect && model.redirectUrl) {
+            if (model.autoRedirectDelay < 0) {
+                model.autoRedirectDelay = 0;
+            }
+            window.setTimeout(function () {
+                window.location = model.redirectUrl;
+            }, model.autoRedirectDelay * 500);
+        }
+    })();
+
+})();

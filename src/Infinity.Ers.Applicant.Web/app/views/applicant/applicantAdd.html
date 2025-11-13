@@ -1,0 +1,351 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.applicantForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.applicantForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="applicantName" class="custom-label">Applicant Name</label>
+                            <input type="text" name="applicantName" id="applicantName" class="form-control" ng-readonly="vm.applicant.applicantName !=null" ng-model="vm.applicant.applicantName" minlength="4" maxlength="250" capitalize required />
+                            <p ng-show="vm.applicantForm.applicantName.$error.required" class="help-block errormsg">Applicant Name is required</p>
+                            <p ng-show="vm.applicantForm.applicantName.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="applicantNameBangla" class="custom-label">আবেদনকারীর নাম (Keyboard : Avro)</label>
+                            <input type="text" name="applicantNameBangla" id="applicantNameBangla" class="form-control avro-bangla" ng-model="vm.applicant.applicantNameBangla" maxlength="250" required />
+                            <p ng-show="vm.applicantForm.applicantNameBangla.$error.required" class="help-block errormsg">আবেদনকারীর নাম বাধ্যতামূলক</p>
+                            <p ng-show="vm.applicantForm.applicantName.$error.maxlength" class="help-block errormsg">
+                                সর্বাধিক ২৫০ অক্ষর
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="fatherName" class="custom-label">Father Name</label>
+                            <input type="text" name="fatherName" id="fatherName" class="form-control" ng-readonly="vm.applicant.fatherName !=null" ng-model="vm.applicant.fatherName" maxlength="200" capitalize required />
+                            <p ng-show="vm.applicantForm.fatherName.$error.required" class="help-block errormsg">Father Name is required</p>
+                            <p ng-show="vm.applicantForm.fatherName.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="fatherNameBangla" class="custom-label">পিতার নাম (Keyboard : Avro)</label>
+                            <input type="text" name="fatherNameBangla" id="fatherNameBangla" class="form-control avro-bangla" ng-model="vm.applicant.fatherNameBangla" maxlength="250" required />
+                            <p ng-show="vm.applicantForm.fatherNameBangla.$error.required" class="help-block errormsg">পিতার নাম বাধ্যতামূলক</p>
+                            <p ng-show="vm.applicantForm.applicantName.$error.maxlength" class="help-block errormsg">
+                                সর্বাধিক ২৫০ অক্ষর
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="motherName" class="custom-label">Mother Name</label>
+                            <input type="text" name="motherName" id="motherName" class="form-control" ng-readonly="vm.applicant.motherName !=null" ng-model="vm.applicant.motherName" maxlength="200" capitalize required />
+                            <p ng-show="vm.applicantForm.motherName.$error.required" class="help-block errormsg">Mother Name is required</p>
+                            <p ng-show="vm.applicantForm.motherName.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="motherNameBangla" class="custom-label">মাতার নাম (Keyboard : Avro)</label>
+                            <input type="text" name="motherNameBangla" id="motherNameBangla" class="form-control avro-bangla" ng-model="vm.applicant.motherNameBangla" maxlength="250" required />
+                            <p ng-show="vm.applicantForm.motherNameBangla.$error.required" class="help-block errormsg">মাতার নাম বাধ্যতামূলক</p>
+                            <p ng-show="vm.applicantForm.motherNameBangla.$error.maxlength" class="help-block errormsg">
+                                সর্বাধিক ২৫০ অক্ষর
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="email" class="custom-label">Email</label>
+                            <input type="email" name="email" id="email" ng-readonly="true" class="form-control" ng-model="vm.applicant.email" maxlength="50" required />
+                            <p ng-show="vm.applicantForm.email.$error.required" class="help-block errormsg">Email is required</p>
+                            <p ng-show="vm.applicantForm.email.$error.maxlength" class="help-block errormsg">Maximum length 50 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="mobileNumber" class="custom-label">Mobile Number</label>
+                            <input type="text" name="mobileNumber" ng-readonly="true" id="mobileNumber" class="form-control" ng-model="vm.applicant.mobileNumber" maxlength="11" required />
+                            <p ng-show="vm.applicantForm.mobileNumber.$error.required" class="help-block errormsg">Mobile Number is required</p>
+                            <p ng-show="vm.applicantForm.mobileNumber.$error.maxlength" class="help-block errormsg">Maximum length 11 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="alterMobileNumber" class="custom-label">Alternate Mobile No. </label>
+                            <input type="tel" name="alterMobileNumber" id="alterMobileNumber" class="form-control" ng-model="vm.applicant.alterMobileNumber" pattern='^\+?\d{0,11}'/>
+                           <p ng-show="vm.applicantForm.alterMobileNumber.$error.pattern" class="help-block errormsg">Invalid phone number</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="dateOfBirth" class="custom-label" style="display:block">Date Of Birth</label>
+                            <ng-combo-date-picker ng-disabled="[true, true, true]" ng-min-date="1970-01-01" name="dateOfBirth" ng-required="true" ng-attrs-date='{"class": "form-control col-4-date-picker"}' ng-attrs-month='{"class": "form-control col-4-date-picker"}' ng-attrs-year='{"class": "form-control col-4-date-picker"}' ng-model="vm.applicant.dateOfBirth" ng-order="dmy"></ng-combo-date-picker>
+                            <span ng-show="vm.applicantForm.dateOfBirth.$dirty&&vm.applicantForm.dateOfBirth.$invalid &&vm.applicantForm.dateOfBirth.$error.required" class="help-block">Date Of Birth is required</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="genderId" class="custom-label">Gender</label>
+                            <select name="genderId" id="genderId" class="form-control" ng-model="vm.applicant.genderId" ng-options="option.value as option.text for option in vm.genders" min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.applicantForm.genderId.$error.required" class="help-block errormsg">Please select option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <label for="maritailTypeId" class="custom-label">Marital Type</label>
+                            <select name="maritailTypeId" id="maritailTypeId" class="form-control" ng-change="vm.showSpouseName(vm.applicant.maritailTypeId)" ng-model="vm.applicant.maritailTypeId" ng-options="option.value as option.text for option in vm.maritalTypes" min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.applicantForm.maritailTypeId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-3" ng-show="vm.isShowSpouseName">
+                        <div class="form-group">
+                            <div class="form-group">
+                                <label for="spouseName" class="custom-label">Spouse Name</label>
+                                <input type="text" name="spouseName" id="spouseName" class="form-control" ng-model="vm.applicant.spouseName" maxlength="150" />
+                                <p ng-show="vm.applicantForm.spouseName.$error.maxlength" class="help-block errormsg">Maximum length 150 characters</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="ethnicGroupId" class="custom-label">Ethnic Group</label>
+                            <select name="ethnicGroupId" id="ethnicGroupId" class="form-control" ng-model="vm.applicant.ethnicGroupId" ng-options="option.value as option.text for option in vm.ethnicMinorities" min="1" required>
+                                <option value="">--Select Ethnic Group--</option>
+                            </select>
+                            <p ng-show="vm.applicantForm.ethnicGroupId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="freedomFighterId" class="custom-label">Freedom Fighter</label>
+                            <select name="freedomFighterId" id="freedomFighterId" class="form-control" ng-model="vm.applicant.freedomFighterId" ng-options="option.value as option.text for option in vm.freedomFighters" min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.applicantForm.freedomFighterId.$error.required" class="help-block errormsg">Please select an Option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="handicappedId" class="custom-label">Disability</label>
+                            <select name="handicappedId" id="handicappedId" class="form-control" ng-model="vm.applicant.handicappedId" ng-options="option.value as option.text for option in vm.disablities" min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.applicantForm.handicappedId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="countryId" class="custom-label">Country</label>
+                            <select name="countryId" id="countryId" class="form-control" ng-model="vm.applicant.countryId" ng-options="option.value as option.text for option in vm.countries" min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.applicantForm.countryId.$error.required" class="help-block errormsg">Please select an Option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="nationalId" class="custom-label">National Id </label>
+                            <input type="text" name="nationalId" id="nationalId" class="form-control" ng-model="vm.applicant.nationalId" minlength="10" maxlength="17" required />
+                            <p ng-show="vm.applicantForm.nationalId.$error.required" class="help-block errormsg">National id number is required</p>
+                            <p ng-show="vm.applicantForm.nationalId.$error.maxlength" class="help-block errormsg">National ID Maximum length 17 characters</p>
+                            <p ng-show="vm.applicantForm.nationalId.$error.minlength" class="help-block errormsg">National ID Minimum length 10 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="height" class="custom-label">Height (Inches)</label>
+                            <input type="number" name="height" id="height" class="form-control" ng-model="vm.applicant.height" min="40" max="85" required />
+                            <p ng-show="vm.applicantForm.height.$error.required" class="help-block errormsg">Height is required</p>
+                            <p ng-show="vm.applicantForm.height.$error.min" class="help-block errormsg">Minimum Height is 40 inches</p>
+                            <p ng-show="vm.applicantForm.height.$error.max" class="help-block errormsg">Maximum Height is 85 inches</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="weight" class="custom-label">Weight (KG)</label>
+                            <input type="number" name="weight" id="weight" class="form-control" ng-model="vm.applicant.weight" min="30" max="150" required />
+                            <p ng-show="vm.applicantForm.weight.$error.required" class="help-block errormsg">Weight is required</p>
+                            <p ng-show="vm.applicantForm.weight.$error.min" class="help-block errormsg">Minimum Weight is 30kg</p>
+                            <p ng-show="vm.applicantForm.weight.$error.max" class="help-block errormsg">Maximum Weight is 150kg</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="chestWidth" class="custom-label">Chest Width (Inches)</label>
+                            <input type="number" name="chestWidth" id="chestWidth" class="form-control" ng-model="vm.applicant.chestWidth" min="25" max="85" required />
+                            <p ng-show="vm.applicantForm.chestWidth.$error.required" class="help-block errormsg">Chest width is required</p>
+                            <p ng-show="vm.applicantForm.chestWidth.$error.min" class="help-block errormsg">Minimum Chest width is 25 inches</p>
+                            <p ng-show="vm.applicantForm.chestWidth.$error.max" class="help-block errormsg">Maximum Chest width 85 inches</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="bloodGroupId" class="custom-label">Blood Group</label>
+                            <select name="bloodGroupId" id="bloodGroupId" class="form-control" ng-model="vm.applicant.bloodGroupId" ng-options="option.value as option.text for option in vm.bloodGroups" min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.applicantForm.bloodGroupId.$error.required" class="help-block errormsg">Please select an Option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="religionId" class="custom-label">Religion</label>
+                            <select name="religionId" id="religionId" class="form-control" ng-model="vm.applicant.religionId" ng-options="option.value as option.text for option in vm.religions" min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.applicantForm.religionId.$error.required" class="help-block errormsg">Please select an Option</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="col-sm-6">
+                            <div class="panel panel-info">
+                                <div class="panel-heading">
+                                    <b>Permanent Address</b>
+                                </div>
+                                <div class="panel-body" style="border: 1px solid #bce8f1">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div class="form-group">
+                                                <label for="careOf" class="custom-label">Care Of</label>
+                                                <input type="text" name="careOf" id="careOf" class="form-control" ng-model="vm.applicant.address.careOf"  maxlength="150" />
+                                                <p ng-show="vm.applicantForm.careOf.$error.maxlength" class="help-block errormsg">Maximum length 150 characters</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <div class="form-group">
+                                                <label for="addressDetail" class="custom-label">Village/Town/Road/House/Flat No.</label>
+                                                <input type="text" name="addressDetail" id="addressDetail" class="form-control" ng-model="vm.applicant.address.addressDetail"  maxlength="250" required />
+                                                <p ng-show="vm.applicantForm.addressDetail.$error.required" class="help-block errormsg">Village/Town/Road/House/Flat No. is required</p>
+                                                <p ng-show="vm.applicantForm.addressDetail.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <div class="form-group">
+                                                <label for="districtId" class="custom-label">District</label>
+                                                <select name="districtId" id="districtId" class="form-control" ng-model="vm.applicant.address.districtId" ng-change="vm.getPerUpazilaByDistrict(vm.applicant.address.districtId)" ng-options="option.value as option.text for option in vm.permanentDistricts"  required>
+                                                    <option value="">--Select an Option--</option>
+                                                </select>
+                                                <p ng-show="vm.applicantForm.districtId.$error.required" class="help-block errormsg">Please select an Option</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <div class="form-group">
+                                                <label for="upazillaId" class="custom-label">Upazila</label>
+                                                <select name="upazillaId" id="upazillaId" class="form-control" ng-change="vm.showPerOtherUpazila(vm.applicant.address.upazillaId)" ng-model="vm.applicant.address.upazillaId" ng-options="option.value as option.text for option in vm.perUpazilas"  required>
+                                                    <option value="">--Select an Option--</option>
+                                                </select>
+                                                <p ng-show="vm.applicantForm.upazillaId.$error.required" class="help-block errormsg">Please select an Option</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12" ng-show="vm.isShowPerOtherUpazila">
+                                            <div class="form-group">
+                                                <label for="otherUpazila" class="custom-label">Ohter Upazila</label>
+                                                <input type="text" name="otherUpazila" id="otherUpazila" class="form-control" ng-model="vm.applicant.address.otherUpazilla" maxlength="150" />
+                                                <p ng-show="vm.applicantForm.otherUpazila.$error.maxlength" class="help-block errormsg">Maximum length 150 characters</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <div class="form-group">
+                                                <label for="postOfficeName" class="custom-label">Post Office</label>
+                                                <input type="text" name="postOfficeName" id="postOfficeName" class="form-control" ng-model="vm.applicant.address.postOfficeName" maxlength="200" required />
+                                                <p ng-show="vm.applicantForm.postOfficeName.$error.required" class="help-block errormsg">Post Name is required</p>
+                                                <p ng-show="vm.applicantForm.postOfficeName.$error.maxlength" class="help-block errormsg">Maximum length 150 characters</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <div class="form-group">
+                                                <label for="postCode" class="custom-label">Post Code</label>
+                                                <input type="number" name="postCode" id="postCode" class="form-control" ng-model="vm.applicant.address.postCode" min="1000" max="9999" />
+                                                <p ng-show="vm.applicantForm.postCode.$error.min" class="help-block errormsg">Minimum 1000</p>
+                                                <p ng-show="vm.applicantForm.postCode.$error.max" class="help-block errormsg">Maximum 9999</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="panel panel-info">
+                                <div class="panel-heading">
+                                    <b>Present Address </b><input type="checkbox" ng-model="vm.applicant.isSameAddress" ng-click="vm.onChangeToSameAsPresentAddress()" /> <b>Same As Permanent Address </b>
+                                </div>
+                                <div class="panel-body" style="border: 1px solid #bce8f1">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div class="form-group">
+                                                <label for="careOf1" class="custom-label">Care Of</label>
+                                                <input type="text" ng-readonly="vm.applicant.isSameAddress" name="careOf1" id="careOf1" class="form-control" ng-model="vm.applicant.address1.careOf" maxlength="200" />
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <div class="form-group">
+                                                <label for="addressDetail1" class="custom-label">Village/Town/Road/House/Flat No.</label>
+                                                <input type="text" name="addressDetail1" id="addressDetail1" class="form-control" ng-model="vm.applicant.address1.addressDetail" ng-readonly="vm.applicant.isSameAddress" maxlength="200"  required />
+                                                <p ng-show="vm.applicantForm.addressDetail1.$error.required" class="help-block errormsg">Village/Town/Road/House/Flat No. is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                            
+                                            <div class="form-group">
+                                                <label for="districtId1" class="custom-label">District</label>
+                                                <select name="districtId1" id="districtId1" class="form-control" ng-model="vm.applicant.address1.districtId" ng-disabled="vm.applicant.isSameAddress" ng-change="vm.getPerUpazilaByDistrict(vm.applicant.address1.districtId)" ng-options="option.value as option.text for option in vm.permanentDistricts" required>
+                                                    <option value="">--Select an Option--</option>
+                                                </select>
+                                                <p ng-show="vm.applicantForm.districtId1.$error.required" class="help-block errormsg">Please select an Option</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <div class="form-group">
+                                                <label for="upazillaId1" class="custom-label">Upazila</label>
+                                                <select name="upazillaId1" id="upazillaId1" class="form-control" ng-change="vm.showPreOtherUpazila(vm.applicant.address1.upazillaId)" ng-disabled="vm.applicant.isSameAddress" ng-model="vm.applicant.address1.upazillaId" ng-options="option.value as option.text for option in vm.preUpazilas" min="1" required>
+                                                    <option value="">--Select an Option--</option>
+                                                </select>
+                                                <p ng-show="vm.applicantForm.upazillaId1.$error.required" class="help-block errormsg">Please select an Option</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12" ng-show="vm.isShowPreOtherUpazila">
+                                            <div class="form-group">
+                                                <label for="otherUpazila1" class="custom-label">Ohter Upazila</label>
+                                                <input type="text" name="otherUpazila1" id="otherUpazila1" class="form-control" ng-model="vm.applicant.address1.otherUpazilla" maxlength="150" />
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <div class="form-group">
+                                                <label for="postOfficeName" class="custom-label">Post Office</label>
+                                                <input type="text" name="postOfficeName1" id="postOfficeName1" class="form-control" ng-readonly="vm.applicant.isSameAddress" ng-model="vm.applicant.address1.postOfficeName" maxlength="200" required />
+                                                <p ng-show="vm.applicantForm.postOfficeName1.$error.required" class="help-block errormsg">Post Name is required</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <div class="form-group">
+                                                <label for="postCode1" class="custom-label">Post Code</label>
+                                                <input type="number" name="postCode1" id="postCode1" class="form-control" ng-readonly="vm.applicant.isSameAddress" ng-model="vm.applicant.address1.postCode" min="1000" max="9999" />
+                                                <p ng-show="vm.applicantForm.postCode1.$error.min" class="help-block errormsg">Minimum 1000</p>
+                                                <p ng-show="vm.applicantForm.postCode1.$error.max" class="help-block errormsg">Maximum 9999</p>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,30 @@
+﻿<!-- HEADER-SECTION START -->
+<section class="main-header-section" ng-controller="TopNavigationController as vm">
+    
+    <!-- header-section -->
+    <div class="fixed-header-section">
+        <div class="header-wrapper">
+            <div class="col-sm-8 logo-wrapper">
+                <img class="logo img-responsive" src="images/BNSLogo.png" width="60" height="auto" alt="BNS Logo">
+                <h2 class="logo-text">Bangladesh Public Service Commission</h2>
+            </div>
+            <div class="col-sm-4 user-wrapper">
+                <ul class="pull-right">
+                    <li>
+                        <a href=""><i class="fa fa-user" aria-hidden="true"></i> {{ vm.userName }}</a>
+                    </li>
+                    <li>
+                        <a href="" ng-click="vm.logOutOfIdSrv()"><i class="fa fa-power-off" aria-hidden="true"></i> Sign Out</a>
+                    </li>
+                    <li>
+                        <a href="">
+                            <img src="images/a2i.png" alt="">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- /header-section -->
+</section>
+<!-- HEADER-SECTION END -->

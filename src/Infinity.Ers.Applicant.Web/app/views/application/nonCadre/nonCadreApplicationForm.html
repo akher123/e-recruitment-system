@@ -1,0 +1,61 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="page-header">
+                    <h2 class="warning page-header-item">Non-Cadre Application Form</h2>
+                </div>
+                <form name="vm.nonCadreApplicationForm">
+                    <div class="table-wrapper table-responsive">
+                        <table class="table table-hover table-striped" style="margin-bottom: 0;">
+                            <tr>
+                                <td>Circular Title <input type="hidden" value="{{vm.cadreTypeId}}"/></td>
+                                <td>{{vm.postDetail.circularTitle}}</td>
+                            </tr>
+                            <tr>
+                                <td>Department</td>
+                                <td>{{vm.postDetail.psgName}}</td>
+                            </tr>
+                            <tr>
+                                <td>Name of Post</td>
+                                <td>{{vm.postDetail.postName}}</td>
+                            </tr>
+                            <tr>
+                                <td>Fees</td>
+                                <td>{{vm.postDetail.feeAmount}}</td>
+                            </tr>
+                            <tr>
+                                <td>Examination Center</td>
+                                <td>
+                                    <div class="form-group">
+                                        <select id="examinationCenterId" class="form-control" ng-model="vm.application.examCenterId" name="organizationId" ng-options="option.value as option.text for option in  vm.examinationCenters " min="1" required>
+                                            <option value="">--Select an Option--</option>
+                                        </select>
+                                        <p ng-show="vm.nonCadreApplicationForm.examinationCenterId.$error.required" class="help-block errormsg">Please select examination center</p>
+                                    </div>
+                                    <div  class="pull-right">
+                                        <input type="checkbox" ng-model="vm.application.isEnglishVersion">Examination in English Version
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td class="text-right" colspan="2">
+                                    <button class="btn btn-success" style="cursor:pointer" ng-confirmation-click="vm.save()" ng-disabled="vm.nonCadreApplicationForm.$invalid"
+                                            ng-confirmation-message="Do you want to Submit your application for the Post of <b>{{vm.postDetail.postName}} ?</b><br/><br/>Alert<strong>!</strong> Once you submit your application you can not change your information for this Post."
+                                            ng-confirmation-title="Post Name: {{vm.postDetail.postName}}"
+                                            ng-confirmation-yes-text="Yes"
+                                            ng-confirmation-cancel-text="No">
+                                        Submit Application
+                                    </button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+

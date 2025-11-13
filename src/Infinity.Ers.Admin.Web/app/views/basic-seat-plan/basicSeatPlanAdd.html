@@ -1,0 +1,44 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.basicSeatPlanForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.basicSeatPlanForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="circularId" class="custom-label">Circular</label>
+                            <select name="circularId" id="circularId" class="form-control" ng-model="vm.basicSeatPlan.circularId" ng-change="vm.GetCircularDetailByCircular(vm.basicSeatPlan.circularId)" ng-options="option.value as option.text for option in vm.circulars" required>
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.basicSeatPlanForm.circularId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="circularDetailId" class="custom-label">Post</label>
+                            <select name="circularDetailId" id="circularDetailId" class="form-control" ng-model="vm.basicSeatPlan.circularDetailId" ng-options="option.value as option.text for option in vm.circularDetails">
+                                <option value="">--Select--</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="examTypeId" class="custom-label">Examination Phase</label>
+                            <select name="examTypeId" id="examTypeId" class="form-control" ng-model="vm.basicSeatPlan.examTypeId" ng-options="option.value as option.text for option in vm.examTypes" required>
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.basicSeatPlanForm.examTypeId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

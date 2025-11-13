@@ -1,0 +1,47 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.divissionForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.divissionForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="name" class="custom-label">Division Name</label>
+                            <input type="text" id="name" class="form-control custom-form-control" ng-model="vm.divission.name" name="name" maxlength="250" required />
+                            <p ng-show="vm.divissionForm.name.$error.required" class="help-block errormsg">Division name is required</p>
+                            <p ng-show="vm.divissionForm.name.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="divissionCode" class="custom-label">Division Code</label>
+                            <input type="text" id="divissionCode" class="form-control custom-form-control" ng-model="vm.divission.divissionCode" name="divissionCode" maxlength="6" required />
+                            <p ng-show="vm.divissionForm.divissionCode.$error.required" class="help-block errormsg">Division Code is required</p>
+                            <p ng-show="vm.divissionForm.divissionCode.$error.maxlength" class="help-block errormsg">Maximum length 6 characters</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="regNoFrom" class="custom-label">Registration Number From</label>
+                            <input type="text" id="regNoFrom" class="form-control custom-form-control" ng-model="vm.divission.regNoFrom" name="regNoFrom" required />
+                            <p ng-show="vm.divissionForm.regNoFrom.$error.required" class="help-block errormsg">Registration number from is required</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="regNoTo" class="custom-label">Reg Number To</label>
+                            <input type="text" id="regNoTo" class="form-control custom-form-control" ng-model="vm.divission.regNoTo" name="regNoTo" required />
+                            <p ng-show="vm.divissionForm.regNoTo.$error.required" class="help-block errormsg">Registration number to is required</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

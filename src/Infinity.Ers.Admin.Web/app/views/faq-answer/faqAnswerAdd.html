@@ -1,0 +1,40 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.boardForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.faqAnswerForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="faqQuastionId" class="custom-label">FAQ Question</label>
+                            <select name="faqQuastionId" id="faqQuastionId" class="form-control" ng-model="vm.faqAnswer.faqQuastionId" ng-options="option.value as option.text for option in vm.questions" required>
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.faqAnswerForm.faqAnswerId.$error.required" class="help-block errormsg">Plaease select an option</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="answer" class="custom-label">Answer</label>
+                            <textarea type="text" id="answer" class="form-control custom-form-control" ng-model="vm.faqAnswer.answer" name="answer" maxlength="350" required/>
+                            <p ng-show="vm.faqAnswerForm.answer.$error.maxlength" class="help-block errormsg">Maximum length 350 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="remarks" class="custom-label">Remarks</label>
+                            <textarea type="text" id="remarks" class="form-control custom-form-control" ng-model="vm.faqAnswer.remarks" name="remarks" maxlength="300" />
+                            <p ng-show="vm.faqAnswerForm.remarsk.$error.maxlength" class="help-block errormsg">Maximum length 300 characters</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

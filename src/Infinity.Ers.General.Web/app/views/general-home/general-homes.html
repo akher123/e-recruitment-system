@@ -1,0 +1,42 @@
+﻿<div class="container">
+    <div class="row equal-panels">
+        <div class="col-md-12">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <span>Welcome to Bangladesh Public Service Commission</span>
+                </div>
+                <div class="panel-body" style="padding: 30px;text-align:justify;">
+                    Bangladesh Public Service Commission (BPSC) is one of the key constitutional bodies with a clear mandate to select suitable and qualified persons to the service of the Republic. 
+                    Like many of its counterparts in different countries it has been performing a major national role in promoting excellence in human resource planning of the government as well as in ensuring impartiality in civil service management.
+                    BPSC performs its function by selecting, through nationwide competitions, suitable persons for appointment to the service of the Republic. Along with the constitutional requirement of selecting public servants,
+                    the Commission is also mandated to advise the President of the Republic (in referred  cases) in framing recruitment rules,
+                    making recommendations for promotions and transfers on matters affecting the terms and conditions of service and on disciplinary issues related to service.
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-3" ng-repeat="noticeGroup in vm.noticeGroups">
+            <div class="circle-tile">
+                <a href="#">
+                    <div class="circle-tile-heading dark-blue">
+                        <img src="images/{{$index+1}}.jpg" alt="" />
+                    </div>
+                </a>
+                <div class="circle-tile-content dark-blue">
+                    <div class="circle-tile-description text-faded">
+                        {{noticeGroup.title}}
+                    </div>
+                    <div class="circle-tile-number text-faded">
+                        <ul>
+                            <li ng-repeat="ntcsugp in noticeGroup.noticeSubGroups"  ng-if="ntcsugp.isActive==true" >
+                                <a ng-href="#/notice-detials/{{ntcsugp.noticeSubGroupId}}"><span class="notice-title">{{ntcsugp.ntcSgTitle}}</span></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

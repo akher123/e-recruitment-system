@@ -1,0 +1,46 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="page-header">
+                    <h2 class="warning page-header-item">
+                        Post Name: {{vm.unpaidNonCadreApplicaitonByApplicationId.postName}}
+                    </h2>
+                </div>
+                <form name="vm.paymentForm">
+                    <div class="col-sm-12 page-header">
+                        <h3 style="margin: 0;">Fees Amount: BDT - {{vm.unpaidNonCadreApplicaitonByApplicationId.fees}}</h3>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="paymentProviderId" class="custom-label">Payment Provider</label>
+                            <select id="paymentProviderId" class="form-control" ng-model="vm.applicationStore.paymentProviderId" name="paymentProviderId" ng-options="option.value as option.text for option in  vm.paymentProviders " min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.paymentForm.paymentProviderId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="regNo" class="custom-label">Mobile No.</label>
+                            <input type="text" id="trxMobileNo" class="form-control custom-form-control" ng-model="vm.applicationStore.trxMobileNo" name="trxMobileNo" maxlength="15" required />
+                            <p ng-show="vm.paymentForm.trxMobileNo.$error.required" class="help-block errormsg">Transaction Mobile No is required</p>
+                            <p ng-show="vm.paymentForm.trxMobileNo.$error.maxlength" class="help-block errormsg">Maximum length 15 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="trxID" class="custom-label">Transaction ID.</label>
+                            <input type="text" id="trxID" class="form-control custom-form-control" ng-model="vm.applicationStore.trxID" name="trxID" maxlength="20" required />
+                            <p ng-show="vm.paymentForm.trxID.$error.required" class="help-block errormsg">TransactionID is required</p>
+                            <p ng-show="vm.paymentForm.trxID.$error.maxlength" class="help-block errormsg">Maximum length 20 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">
+                        <button type="button" class="btn custom-btn btn-info" ng-click="vm.save()" ng-disabled="vm.paymentForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

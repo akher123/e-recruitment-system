@@ -1,0 +1,60 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.examInstituteForm">
+                    <div class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.examInstituteForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="divisionId" class="custom-label">Division</label>
+                            <select name="divisionId" id="divisionId" class="form-control" ng-model="vm.examInstitute.divisionId" ng-change="vm.getDistrictByDivission(vm.examInstitute.divisionId)" ng-options="option.value as option.text for option in vm.divisions" min="1" required>
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.examInstituteForm.divisionId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="districtId" class="custom-label">District</label>
+                            <select name="districtId" id="districtId" class="form-control" ng-model="vm.examInstitute.districtId" ng-change="vm.getUpazilaByDistrict(vm.examInstitute.districtId)" ng-options="option.value as option.text for option in vm.districts" min="1" required>
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.examInstituteForm.districtId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="upazilaId" class="custom-label">Upazila</label>
+                            <select name="upazilaId" id="upazilaId" class="form-control" ng-model="vm.examInstitute.upazilaId" ng-options="option.value as option.text for option in vm.upazilas" min="1" required>
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.examInstituteForm.upazilaId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="name" class="custom-label">Name</label>
+                            <input type="text" id="name" name="name" class="form-control custom-form-control" ng-model="vm.examInstitute.name" maxlength="250" />
+                            <p ng-show="vm.examInstituteForm.name.$error.required" class="help-block errormsg">Code is required</p>
+                            <p ng-show="vm.examInstituteForm.name.$error.maxlength" class="help-block errormsg">Maximum 250 length characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="code" class="custom-label">Code</label>
+                            <input type="text" id="code" name="code" class="form-control custom-form-control" ng-model="vm.examInstitute.code" required />
+                            <p ng-show="vm.examInstituteForm.code.$error.required" class="help-block errormsg">Code is required</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

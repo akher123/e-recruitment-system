@@ -1,0 +1,23 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.moduleForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.moduleForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="moduleName" class="custom-label">Module Name</label>
+                            <input type="text" id="moduleName" class="form-control custom-form-control" ng-model="vm.module.name" name="moduleName" ng-maxlength="50" required />
+                            <p ng-show="vm.moduleForm.moduleName.$error.required" class="help-block errormsg">Module Name is required</p>
+                            <p ng-show="vm.moduleForm.moduleName.$error.maxlength" class="help-block errormsg">Maximum character 50</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

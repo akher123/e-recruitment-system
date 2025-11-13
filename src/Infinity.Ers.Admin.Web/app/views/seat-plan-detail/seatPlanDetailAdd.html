@@ -1,0 +1,76 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.seatPlanDetailForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.seatPlanDetailForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+                  
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="divisionId" class="custom-label">Division</label>
+                            <select name="divisionId" id="divisionId" class="form-control" ng-model="vm.seatPlanDetail.divisionId" ng-change="vm.getDistrictByDivission(vm.seatPlanDetail.divisionId)" ng-options="option.value as option.text for option in vm.divisions" min="1" required>
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.seatPlanDetailForm.divisionId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="districtId" class="custom-label">District</label>
+                            <select name="districtId" id="districtId" class="form-control" ng-model="vm.seatPlanDetail.districtId" ng-change="vm.getUpazilaByDistrict(vm.seatPlanDetail.districtId)" ng-options="option.value as option.text for option in vm.districts" min="1" required>
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.seatPlanDetailForm.districtId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="upazilaId" class="custom-label">Upazila</label>
+                            <select name="upazilaId" id="upazilaId" class="form-control" ng-model="vm.seatPlanDetail.upazilaId" ng-change="vm.getExamInstitutionByUpazila(vm.seatPlanDetail.upazilaId)" ng-options="option.value as option.text for option in vm.upazilas" min="1" required>
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.seatPlanDetailForm.upazilaId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="examInstituteId" class="custom-label">Educational Institute</label>
+                            <select name="examInstituteId" id="examInstituteId" class="form-control" ng-model="vm.seatPlanDetail.examInstituteId" ng-options="option.value as option.text for option in vm.examInstitutes" min="1" required>
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.seatPlanDetailForm.examInstituteId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="regNoFrom" class="custom-label">From Registration No. </label>
+                            <input type="text" id="regNoFrom" class="form-control custom-form-control" ng-model="vm.seatPlanDetail.regNoFrom" name="regNoFrom" required />
+                            <p ng-show="vm.seatPlanDetailForm.regNoFrom.$error.required" class="help-block errormsg">Registration No From is required</p>
+                            <p ng-show="vm.seatPlanDetailForm.regNoFrom.$error.maxlength" class="help-block errormsg">Maximum length 6 characters</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="regNoTo" class="custom-label">To Registration No. </label>
+                            <input type="text" id="regNoTo" class="form-control custom-form-control" ng-model="vm.seatPlanDetail.regNoTo" name="regNoTo" required />
+                            <p ng-show="vm.seatPlanDetailForm.regNoTo.$error.required" class="help-block errormsg">Registration No To is required</p>
+                            <p ng-show="vm.seatPlanDetailForm.regNoTo.$error.maxlength" class="help-block errormsg">Maximum length 6 characters</p>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

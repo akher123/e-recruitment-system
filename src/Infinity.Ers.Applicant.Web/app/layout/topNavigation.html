@@ -1,0 +1,113 @@
+﻿<!-- HEADER-SECTION START -->
+<style>
+    #example2 {
+        padding: 2px 10px;
+        color: white;
+        border-radius: 15px 15px;
+    }
+    .header-wrapper .user-wrapper .dropdown {
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        width: auto;
+    }
+    .header-wrapper .user-wrapper .dropdown-menu > li > a {
+        display: flow-root;
+        padding: 5px 15px;
+        clear: both;
+        font-weight: 400;
+        line-height: 1.42857143;
+        color: #333;
+        border-top: 1px solid transparent;
+        border-bottom: 1px solid transparent;
+        white-space: nowrap;
+    }
+    .header-wrapper .user-wrapper .dropdown ul.dropdown-menu {
+        border-radius: 2px;
+        box-shadow: none;
+        margin-top: 17px;
+        left: -8px;
+        width: 250px;
+        background: #ffffff;
+        box-shadow: 0 2px 5px 0 rgba(0,0,0,0.16), 0 2px 10px 0 rgba(0,0,0,0.3);
+    }
+        .header-wrapper .user-wrapper .dropdown ul.dropdown-menu li {
+            float: none;
+        }
+            .header-wrapper .user-wrapper .dropdown ul.dropdown-menu li:hover a {
+                border-top: 1px solid #ddd;
+                border-bottom: 1px solid #ddd;
+            }
+        .header-wrapper .user-wrapper .dropdown ul.dropdown-menu:before {
+            content: "";
+            border-bottom: 10px solid #ffffff;
+            border-right: 10px solid transparent;
+            border-left: 10px solid transparent;
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            z-index: 10;
+        }
+        .header-wrapper .user-wrapper .dropdown ul.dropdown-menu:after {
+            content: "";
+            border-bottom: 12px solid #dddddd;
+            border-right: 12px solid transparent;
+            border-left: 12px solid transparent;
+            position: absolute;
+            top: -12px;
+            left: 13px;
+            z-index: 9;
+        }
+    .nav .open > a, .nav .open > a:focus, .nav .open > a:hover {
+        background-color: transparent !important;
+        border-color: transparent !important;
+    }
+</style>
+<section class="main-header-section" ng-controller="TopNavigationController as vm">
+    <!-- header-section -->
+    <div class="fixed-header-section">
+        <div class="header-wrapper">
+            <div class="col-sm-6 logo-wrapper">
+                <img class="logo img-responsive" src="images/BNSLogo.png" width="60" alt="BNS Logo">
+                <h2 class="logo-text">Bangladesh Public Service Commission</h2>
+            </div>
+            <div class="col-sm-6 user-wrapper">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="" style="font-size: 24px;" data-toggle="dropdown">
+                            <span id="example2" style="color:#ffffff;">
+                                <i class="fa fa-bell"></i>
+                                <span class="badge notify" ng-style="{ 'background-color' : (applicantDashboard.circularTotal == 0) ? 'gray' : 'red' }">{{applicantDashboard.circularTotal}}</span>
+                            </span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a ng-href="#cadres"><span class="pull-left">Cadre Circular</span> <span class="badge pull-right" ng-style="{ 'background-color' : (applicantDashboard.noOfCadreCircular == 0) ? 'gray' : 'red' }">{{applicantDashboard.noOfCadreCircular}}</span></a></li>
+                            <li><a ng-href="#non-cadres"><span class="pull-left">Non-Cadre Circular</span> <span class="badge pull-right" ng-style="{ 'background-color' : (applicantDashboard.noOfNonCadreCircular == 0) ? 'gray' : 'red' }"> {{applicantDashboard.noOfNonCadreCircular}} </span></a></li>
+                            <li><a ng-href="#cadre-application-list"><span class="pull-left">Cadre Applications</span> <span class="badge pull-right" ng-style="{ 'background-color' : (applicantDashboard.cadreApplications == 0) ? 'gray' : 'red' }">{{applicantDashboard.cadreApplications}}</span></a></li>
+                            <li><a ng-href="#non-cadre-application-list"><span class="pull-left">Non-Cadre Applications</span> <span class="badge pull-right" ng-style="{ 'background-color' : (applicantDashboard.nonCadreApplications == 0) ? 'gray' : 'red' }">{{applicantDashboard.nonCadreApplications}}</span></a></li>
+                            <li><a ng-href="#cadre-payments"><span class="pull-left">Cadre Payment Dues</span> <span class="badge pull-right" ng-style="{ 'background-color' : (applicantDashboard.noOfCadrePayment == 0) ? 'gray' : 'red' }">{{applicantDashboard.noOfCadrePayment}}</span></a></li>
+                            <li><a ng-href="#non-cadre-payments"><span class="pull-left">Non-Cadre Payment Dues</span> <span class="badge pull-right" ng-style="{ 'background-color' : (applicantDashboard.noOfNonCadrePayment == 0) ? 'gray' : 'red' }">{{applicantDashboard.noOfNonCadrePayment}}</span></a></li>
+                            <li><a ng-href="#cadre-seat-plans"><span class="pull-left">Cadre Seat Plans</span> <span class="badge pull-right" ng-style="{ 'background-color' : (applicantDashboard.noOfCadreSeatPlans == 0) ? 'gray' : 'red' }">{{applicantDashboard.noOfCadreSeatPlans}}</span></a></li>
+                            <li><a ng-href="#non-cadre-seat-plans"><span class="pull-left">Non-Cadre Seat Plans</span> <span class="badge pull-right" ng-style="{ 'background-color' : (applicantDashboard.noOfNonCadreSeatPlans == 0) ? 'gray' : 'red' }">{{applicantDashboard.noOfNonCadreSeatPlans}}</span></a></li>
+                            <li><a ng-href="#cadre-results"><span class="pull-left">Cadre Results</span> <span class="badge pull-right" ng-style="{ 'background-color' : (applicantDashboard.noOfCadreResults == 0) ? 'gray' : 'red' }">{{applicantDashboard.noOfCadreResults}}</span></a></li>
+                            <li><a ng-href="#non-cadre-results"><span class="pull-left">Non-Cadre Results</span> <span class="badge pull-right" ng-style="{ 'background-color' : (applicantDashboard.noOfNonCadreResults == 0) ? 'gray' : 'red' }">{{applicantDashboard.noOfNonCadreResults}}</span></a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#/applicants"><i class="fa fa-user" aria-hidden="true"></i> {{ vm.applicant.applicantName }}</a>
+                    </li>
+                    <li>
+                        <a href="" ng-click="vm.logOutOfIdSrv()"><i class="fa fa-power-off" aria-hidden="true"></i> Sign Out</a>
+                    </li>
+                    <li>
+                        <a href="">
+                            <img src="images/a2i.png" alt="">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- /header-section -->
+</section>
+<!-- HEADER-SECTION END -->

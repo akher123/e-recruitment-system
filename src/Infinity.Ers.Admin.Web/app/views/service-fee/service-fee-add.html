@@ -1,0 +1,45 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.serviceFeeForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.serviceFeeForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="period" class="custom-label">Period</label>
+                            <select name="period" id="period" class="form-control" ng-model="vm.serviceFee.period" ng-options="option.value as option.text for option in vm.periods" min="1" required>
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.serviceFeeForm.period.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="name" class="custom-label">Registration Fee</label>
+                            <input type="text" id="regFee" class="form-control custom-form-control" ng-model="vm.serviceFee.regFee" name="regFee"  required />
+                            <p ng-show="vm.serviceFeeForm.regFee.$error.required" class="help-block errormsg">Registration Fee is required</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="communicationFee" class="custom-label">Communication Fee</label>
+                            <input type="text" id="communicationFee" class="form-control custom-form-control" ng-model="vm.serviceFee.communicationFee" name="communicationFee" min="0" required />
+                            <p ng-show="vm.serviceFeeForm.communicationFee.$error.required" class="help-block errormsg">Communication Fee  is required</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="communicationFee" class="custom-label">GateWay Fee</label>
+                            <input type="text" id="gateWayFee" class="form-control custom-form-control" ng-model="vm.serviceFee.gateWayFee" name="gateWayFee" min="0" required />
+                            <p ng-show="vm.serviceFeeForm.gateWayFee.$error.required" class="help-block errormsg">Gateway Fee  is required</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

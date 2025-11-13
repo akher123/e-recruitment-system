@@ -1,0 +1,39 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="page-header">
+                    <h2 class="warning page-header-item">Cadre Due Payments</h2>
+                </div>
+                <div class="table-wrapper table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead>
+                            <tr>
+                                <th>SL No</th>
+                                <th>circularTitle</th>
+                                <th>Circular Date</th>
+                                <th>Deadline</th>
+                                <th>Fees (BDT)</th>
+                                <th>Payment</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="payment in vm.cadreUnpaidApplications">
+                                <td>{{$index+1}}</td>
+                                <td>{{payment.circularTitle}}</td>
+                                <td>{{payment.circularDate| date:"dd-MMM-yyyy"}}</td>
+                                <td>{{payment.validUptoDate| date:"dd-MMM-yyyy"}}</td>
+                                <td>{{payment.feeAmount}}</td>
+                                <td>
+                                    <a class="btn custom-btn btn-edit custom-btn-primary btn-xs" ng-click="vm.doCadreApplicationPayment(payment.applicationId)">Payment</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

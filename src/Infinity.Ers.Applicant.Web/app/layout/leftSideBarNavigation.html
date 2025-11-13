@@ -1,0 +1,60 @@
+﻿<section class="sidebar-section" ng-controller="LeftSideBarNavigationController as vm">
+    <div id="sidebar-wrapper">
+        <script type="text/ng-template" id="panelTemplate.html">
+            <div id="{{parentId}}" class="sidebar-wrapper">
+                <div ng-repeat="item in model">
+                    <div data-toggle="collapse" data-parent="#{{parentId}}" data-target="#child{{$index}}" ng-click="model.selected = item">
+                        <ul class="sidebar-nav">
+                            <li>
+                                <a href="" class="sidebar-nav-item" onclick="changeAngle(this)">
+                                    <i class="fa fa-angle-down" aria-hidden="true"></i><strong style="display:inline-block;font-weight:600;"> {{item.name}}</strong>
+
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div id="child{{$index}}" ng-class="{'collapse':true}">
+                        <ul class="sub-menu">
+                            <li ng-repeat="subitem in item.features">
+                                <a ng-href="#{{subitem.actionNgHref}}" onclick="fixMenuToggle()">
+                                    {{subitem.featureName}}
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </script>
+        <side-Nav-Bar class="sidenavbar-wrapper" model="vm.model" id="test"></side-Nav-Bar>
+    </div>
+</section>
+
+
+
+<!--ScrollBar Script Leftside Bar-->
+<script>
+    new PerfectScrollbar('#sidebar-wrapper');
+</script>
+<!-- SideBar Arrow Toggle -->
+<script>
+    function fixMenuToggle() {
+        document.getElementById("wrapper").classList.remove('toggled');
+    }
+    var i = 2;
+    function changeAngle(obj) {
+        if (i % 2 == 0) {
+            obj.childNodes[1].classList.remove('fa-angle-down');
+            obj.childNodes[1].classList.add('fa-angle-up');
+          
+        } else {
+           alert('h');
+           obj.childNodes[1].classList.add('fa-angle-down');
+           obj.childNodes[1].classList.remove('fa-angle-up');
+        }
+        i++;
+        var children = document.getElementById("test").childNodes;
+        for (i = 0; i < children.length; i++) {
+            children[i].classList.add('newe');
+        }
+    }
+</script>

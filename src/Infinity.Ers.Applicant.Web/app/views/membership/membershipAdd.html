@@ -1,0 +1,59 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.membershipForm">
+                    <div class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.membershipForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="organizationId" class="custom-label">Organization</label>
+                            <select id="organizationId" class="form-control" ng-model="vm.membership.organizationId" name="organizationId" ng-options="option.value as option.text for option in  vm.organzations " min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.membershipForm.organizationId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="name" class="custom-label"> Membership Name</label>
+                            <input type="text" id="name" class="form-control custom-form-control" ng-model="vm.membership.name" name="name" maxlength="250" required />
+                            <p ng-show="vm.membershipForm.name.$error.required" class="help-block errormsg">Membership name is required</p>
+                            <p ng-show="vm.membershipForm.name.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="membershipNo" class="custom-label"> Membership No</label>
+                            <input type="text" id="membershipNo" class="form-control custom-form-control" ng-model="vm.membership.membershipNo" name="membershipNo" maxlength="50" required />
+                            <p ng-show="vm.membershipForm.membershipNo.$error.required" class="help-block errormsg">Membership No is required</p>
+                            <p ng-show="vm.membershipForm.membershipNo.$error.maxlength" class="help-block errormsg">Maximum length 50 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="startDate" class="custom-label">Start Date</label>
+                            <span class="input-group datepicker-bg">
+                                <input type="text" id="startDate" name="startDate" close-text="Close" class="form-control custom-form-control" uib-datepicker-popup="dd-MMM-yy" ng-model="vm.membership.startDate" is-open="vm.startDatePopUp.opened"  alt-input-formats="altInputFormats" ng-required="true" />
+                                <span class="input-group-btn">
+                                    <button type="button" class="btn btn-default btn-datepicker" ng-click="vm.startDateOpen()"><i class="glyphicon glyphicon-calendar"></i></button>
+                                </span>
+                            </span>
+                            <span ng-show="vm.membershipForm.startDate.$error.required" class="help-block">Start date is required</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="description" class="custom-label">Description</label>
+                            <textarea type="text" id="description" class="form-control custom-form-control" ng-model="vm.membership.description" name="description" maxlength="200" />
+                            <p ng-show="vm.membershipForm.description.$error.maxlength" class="help-block errormsg">Maximum length 200 characters</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

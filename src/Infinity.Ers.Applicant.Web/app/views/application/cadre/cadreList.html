@@ -1,0 +1,80 @@
+﻿<style type="text/css">
+    .btn.mover {
+        display: block;
+        vertical-align: middle;
+    }
+        .btn.mover.left {
+            padding: 3px 8px 2px 6px;
+        }
+        .btn.mover.right {
+            margin-top: 24px;
+            padding: 3px 7px 2px;
+        }
+        .btn.mover i {
+            margin: 0;
+        }
+</style>
+<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="page-header">
+                    <h2 class="warning page-header-item">Cadare Application</h2>
+                </div>
+                <form name="vm.cadreApplicationForm">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="cadreTypeId" class="custom-label">Cadre Type</label>
+                                    <input type="hidden" value="{{vm.circularId}}" />
+                                    <select id="cadreTypeId" name="cadreTypeId" class="form-control" ng-model="vm.cadreTypeId" ng-change="vm.getChoiceList()" ng-options="option.value as option.text for option in  vm.cadreList " min="1" required>
+                                        <option value="">--Select an Option--</option>
+                                    </select>
+                                    <p ng-show="vm.cadreApplicationForm.cadreTypeId.$error.required" class="help-block errormsg">Please select an option</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <multi-select ng-model="vm.cadreChoiceList" available="vm.chosenCadrePost" selected-label="Current roles" available-label="Available roles" display-attr="postName"></multi-select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="cadreTypeId" class="custom-label">Examination Center</label>
+                                    <select id="examinationCenterId" class="form-control" ng-model="vm.application.examCenterId" name="organizationId" ng-options="option.value as option.text for option in  vm.examCenters " min="1" required>
+                                        <option value="">--Select an Option--</option>
+                                    </select>
+                                    <p ng-show="vm.cadreApplicationForm.examinationCenterId.$error.required" class="help-block errormsg">Please select an option</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <input type="checkbox" ng-model="vm.application.isEnglishVersion">Examination in English Version
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div ng-if="vm.chosenCadrePost.length>0">
+                                    <button class="btn btn-success" style="cursor:pointer" ng-confirmation-click="vm.save()" ng-disabled="vm.cadreApplicationForm.$invalid"
+                                            ng-confirmation-message="Do you want to Submit your application?</b><br/><br/>Alert<strong>!</strong> Once you submit your application you can not change your information for this 
+                                            circular."
+                                            ng-confirmation-title="BCS Examination"
+                                            ng-confirmation-yes-text="Yes"
+                                            ng-confirmation-cancel-text="No">
+                                        Submit Application
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

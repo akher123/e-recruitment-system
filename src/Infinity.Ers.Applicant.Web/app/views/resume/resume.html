@@ -1,0 +1,364 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="table-responsive basic-info-wrapper">
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <td style="width: 65%;">
+                                    <p><span class="glyphicon glyphicon-user"></span>&nbsp;<b>{{vm.applicant.applicantName}}</b></p>
+                                    <p><span class="glyphicon glyphicon-phone"></span>&nbsp;<b>{{vm.applicant.mobileNumber}}</b></p>
+                                    <p class="text-lowercase"><span class="glyphicon glyphicon-envelope"></span>&nbsp;<b>{{vm.applicant.email}}</b></p>
+                                    <p><a style="text-decoration:none;font-weight:bold;cursor: pointer;" ng-click="vm.downloadResume()">
+                                            <i class="fa fa-download" aria-hidden="true"></i>&nbsp;Profile
+                                        </a>
+                                    </p>
+                                </td>
+                                <td style="width: 35%;">
+                                    <table>
+                                        <tbody>
+                                            <tr>
+                                                <td style="vertical-align: bottom;">
+                                                    <div class="" style="border: 1px solid #dddddd;">
+                                                        <img ng-src={{vm.applicant.signatureUrl}} class="img-responsive" style="width: 100%;max-width: 300px;height: 100%;max-height: 100px;background: #fff;border-radius: 2px;" alt="Signature" />
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="" style="border: 1px solid #dddddd; height: 180px; width: 180px">
+                                                        <img ng-src={{vm.applicant.imageUrl}} class="img-responsive" style="width: 100%;max-width: 300px;height: 100%;max-height: 300px;padding: 10px;background: #fff;border-radius: 2px;" alt="Image" />
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="page-header">
+                    <h2 class="warning page-header-item">Personal Information</h2>
+                </div>
+                <div class="table-wrapper table-responsive">
+                    <table class="table table-hover table-striped">
+                        <tbody>
+                            <tr>
+                                <td style="font-weight:bold">Applicant's Name</td>
+                                <td>{{vm.applicant.applicantName}}</td>
+                                <td style="font-weight:bold">Mother's Name</td>
+                                <td>{{vm.applicant.motherName}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Father's Name</td>
+                                <td>{{vm.applicant.fatherName}}</td>
+                                <td style="font-weight:bold">Gender</td>
+                                <td>{{vm.applicant.gender.name}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Date Of Birth</td>
+                                <td>{{vm.applicant.dateOfBirth| date:"dd-MMM-yy"}} ({{vm.applicant.age}})</td>
+                                <td style="font-weight:bold">Ethnic Minority</td>
+                                <td>{{vm.applicant.ethnicGroup.name}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Freedom Fighter</td>
+                                <td>{{vm.applicant.freedomFighter.name}}</td>
+                                <td style="font-weight:bold">Marital Status</td>
+                                <td>{{vm.applicant.maritalType.name}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Height</td>
+                                <td>{{vm.applicant.height}}&nbsp;Inches</td>
+                                <td style="font-weight:bold">Weight</td>
+                                <td>{{vm.applicant.weight}}&nbsp;Kg</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Chest Width</td>
+                                <td>{{vm.applicant.chestWidth}} &nbsp;Inches</td>
+                                <td style="font-weight:bold">Nationality</td>
+                                <td>{{vm.applicant.country.nationality}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">National ID</td>
+                                <td>{{vm.applicant.nationalId}}</td>
+                                <td style="font-weight:bold">Handicapped</td>
+                                <td>{{vm.applicant.handicapped.name}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <br />
+                <div class="page-header">
+                    <h2 class="warning page-header-item">Address</h2>
+                </div>
+                <div class="table-wrapper table-responsive">
+                    <table class="table table-hover table-striped">
+                        <tbody>
+                            <tr>
+                                <td></td>
+                                <td><b>Present Address</b></td>
+                                <td><b>Permanent Address</b></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Care Of</td>
+                                <td>{{vm.applicant.address1.careOf}}</td>
+                                <td>{{vm.applicant.address.careOf}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Village/Town/Road/House/Flat No.</td>
+                                <td>{{vm.applicant.address1.addressDetail}}</td>
+                                <td>{{vm.applicant.address.addressDetail}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">District</td>
+                                <td>
+                                    {{vm.applicant.address1.district.name}}
+                                </td>
+                                <td>
+                                    {{vm.applicant.address.district.name}}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Upazila/P.S</td>
+                                <td>
+                                    {{vm.applicant.address1.upazilla.name}}
+                                </td>
+                                <td>{{vm.applicant.address.upazilla.name}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Post Office</td>
+                                <td>{{vm.applicant.address1.postOfficeName}}</td>
+                                <td>{{vm.applicant.address.postOfficeName}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Post Code</td>
+                                <td>{{vm.applicant.address1.postCode}}</td>
+                                <td>{{vm.applicant.address.postCode}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <br />
+                <div class="page-header">
+                    <h2 class="warning page-header-item">Education</h2>
+                </div>
+                <div class="table-wrapper table-responsive">
+                    <table class="table table-hover table-striped">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <b>Exam Title</b>
+                                </td>
+                                <td>
+                                    <b>University/Board</b>
+                                </td>
+                                <td>
+                                    <b>Examination</b>
+                                </td>
+                                <td>
+                                    <b>Subject</b>
+                                </td>
+                                <td>
+                                    <b>Year</b>
+                                </td>
+                                <td>
+                                    <b>Duration</b>
+                                </td>
+                                <td>
+                                    <b>Result</b>
+                                </td>
+                                <td>
+                                    <b>Published Date</b>
+                                </td>
+                            </tr>
+                            <tr ng-repeat="education in vm.educationQualifications">
+                                <td>
+                                    {{education.examCategory.name}}
+                                </td>
+                                <td>
+                                    {{education.board.name}}
+                                </td>
+                                <td>
+                                    {{education.examination.name}}
+                                </td>
+                                <td>
+                                    {{education.subject.name}}
+                                </td>
+                                <td>
+                                    {{education.passingYear}}
+                                </td>
+                                <td>
+                                    {{education.courseDuration}}
+                                </td>
+                                <td>
+                                    {{education.resultText}}
+                                </td>
+                                <td>
+                                    {{education.resultPublishDate|date:'dd-MMM-yy'}}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <br />
+                <div class="page-header">
+                    <h2 class="warning page-header-item">Employment</h2>
+                </div>
+                <div class="table-wrapper table-responsive">
+                    <table class="table table-hover table-striped">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <b>Employment Type</b>
+                                </td>
+                                <td>
+                                    <b>Company Name</b>
+                                </td>
+                                <td>
+                                    <b>Department</b>
+                                </td>
+                                <td>
+                                    <b>Designation</b>
+                                </td>
+                                <td>
+                                    <b>Joining Date</b>
+                                </td>
+                                <td>
+                                    <b>Resignation Date</b>
+                                </td>
+                                <td>
+                                    <b>Salary (BDT)</b>
+                                </td>
+                            </tr>
+                            <tr ng-repeat="employment in vm.employments">
+                                <td>
+                                    {{employment.employmentType.name}}
+                                </td>
+                                <td>
+                                    {{employment.companyName}}
+                                </td>
+                                <td>
+                                    {{employment.department}}
+                                </td>
+                                <td>
+                                    {{employment.designation}}
+                                </td>
+                                <td>
+                                    {{employment.formDate|date:'dd-MMM-yy'}}
+                                </td>
+                                <td>
+                                    {{employment.toDate|date:'dd-MMM-yy'}}
+                                </td>
+                                <td>
+                                    {{employment.salary}}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <br />
+                <div class="page-header">
+                    <h2 class="warning page-header-item">Training</h2>
+                </div>
+                <div class="table-wrapper table-responsive">
+                    <table class="table table-hover table-striped">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <b>Training Title</b>
+                                </td>
+                                <td>
+                                    <b>Topics Covered</b>
+                                </td>
+                                <td>
+                                    <b>Institute</b>
+                                </td>
+                                <td>
+                                    <b>Year</b>
+                                </td>
+                                <td>
+                                    <b>Duration</b>
+                                </td>
+                                <td>
+                                    <b>Location</b>
+                                </td>
+                            </tr>
+                            <tr ng-repeat="training in vm.trainings">
+                                <td>
+                                    {{training.trainingTitle}}
+                                </td>
+                                <td>
+                                    {{training.topicsCovered}}
+                                </td>
+                                <td>
+                                    {{training.year}}
+                                </td>
+                                <td>
+                                    {{training.institute}}
+                                </td>
+                                <td>{{training.duration}}&nbsp;{{training.durationType}}</td>
+                                <td>{{training.address}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <br />
+                <div class="page-header">
+                    <h2 class="warning page-header-item">Membership</h2>
+                </div>
+                <div class="table-wrapper table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead>
+                            <tr>
+                                <th>Organization</th>
+                                <th>Membership Name</th>
+                                <th>Membership No</th>
+                                <th>Membership Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="membership in vm.memberships">
+                                <td>{{membership.organization.orgName}}</td>
+                                <td>{{membership.name}}</td>
+                                <td>{{membership.membershipNo}}</td>
+                                <td>{{membership.startDate|date:'dd-MMM-yy'}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

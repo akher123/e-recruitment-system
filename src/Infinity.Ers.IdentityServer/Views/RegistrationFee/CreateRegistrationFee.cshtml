@@ -1,0 +1,187 @@
+﻿@model RegistrationFeeViewModel
+@{
+    ViewBag.Title = "Register";
+}
+
+<link href="~/Content/font-awesome.min.css" rel="stylesheet" />
+
+<style>
+    .custom-btn-primary {
+        color: #ffffff;
+        background-color: #3BBF38;
+        border-color: #89C541;
+    }
+        .custom-btn-primary:hover {
+            color: #ffffff;
+            background-color: #1C9C17;
+            border-color: #1E9019;
+        }
+
+    .form-control {
+        display: inline-block;
+    }
+
+    .logo {
+        display: inline-block;
+        margin: 0px auto 8px;
+        /*width: 40px;*/
+    }
+
+    input,
+    input::-webkit-input-placeholder {
+        font-size: 11px;
+        padding-top: 3px;
+    }
+
+    .main-login {
+        background-color: #fff;
+        /* shadows and rounded borders */
+        -moz-border-radius: 2px;
+        -webkit-border-radius: 2px;
+        border-radius: 2px;
+        -moz-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+        -webkit-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+        box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .main-center {
+        overflow: hidden;
+        margin-top: 30px;
+        margin: 0 auto;
+        max-width: 510px;
+        padding: 20px;
+    }
+
+    .login-button {
+        margin-top: 5px;
+    }
+
+    .login-register {
+        font-size: 14px;
+        text-align: center;
+    }
+
+        .login-register a:hover {
+            text-decoration: underline;
+        }
+
+    .form-min-height {
+        height: 55px;
+    }
+    .form-horizontal .form-group {
+        margin-right: 0;
+        margin-left: 0;
+        margin-bottom: 0;
+    }
+</style>
+
+
+@using (Html.BeginForm("save-registration-fee", "core/registration-fee", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    @Html.HiddenFor(x => x.UserId)
+    if (Model.IsError==true)
+    { <div class="row">
+            <div class="alert alert-danger">
+                <a href="#" class="close" data-dismiss="alert">&times;</a>
+                <strong>Error:</strong>
+                @Model.Message
+            </div>
+        </div>
+    }
+    <div class="register-form">
+        <div class="container">
+            <div class="row main">
+                <div class="panel-heading">
+                    <div class="panel-title text-center">
+                        <a href="#">
+                            <img src="../../Content/images/BNSLogo.png" class="logo img-responsive" alt="LOGO">
+                        </a>
+                    </div>
+                </div>
+                <div class="main-login main-center">
+                    <h4 class="title">
+                        User Registration Fee
+                    </h4>
+                    <hr />
+                    <form class="form-horizontal" method="post" action="#">
+                        <div class="form-group">
+                            <label for="passing-year" class="cols-sm-2 control-label">Period</label>
+                            <div class="cols-sm-10">
+                                <div class="input-group">
+                                    <span class="input-group-addon"><i class="fa fa-calendar-check-o" aria-hidden="true"></i></span>
+                                    @Html.DropDownListFor(x => x.PeriodId, Model.PeriodSelectListItem, "-Select-", new { @class = "form-control", onchange = "getServiceFeeByPeriod(this)" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.PeriodId, null, new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="board" class="cols-sm-2 control-label">Fee</label>
+                            <div class="cols-sm-10">
+                                <div class="input-group">
+                                    <span class="input-group-addon"><i class="fa fa-try" aria-hidden="true"></i></span>
+                                    @Html.TextBoxFor(x => x.Fees, new { @class = "form-control", id = "service-fee-Id", @readonly = "readonly", @style = "background:#bee8f9" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.Fees, null, new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="ssc-equivalent" class="cols-sm-2 control-label">Provider</label>
+                            <div class="cols-sm-10">
+                                <div class="input-group">
+                                    <span class="input-group-addon"><i class="fa fa-user" aria-hidden="true"></i></span>
+                                    @Html.DropDownListFor(x => x.ProviderId, Model.ProviderSelectListItem, "-Select-", new { @class = "form-control", onchange = "clearText()" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.ProviderId, null, new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="roll-number" class="cols-sm-2 control-label">Phone</label>
+                            <div class="cols-sm-10">
+                                <div class="input-group">
+                                    <span class="input-group-addon"><i class="fa fa-phone" aria-hidden="true"></i></span>
+                                    @Html.TextBoxFor(m => m.PhoneNumber, new { @class = "form-control", @placeholder = "Enter phone number" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.PhoneNumber, null, new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="roll-number" class="cols-sm-2 control-label">Transaction ID</label>
+                            <div class="cols-sm-10">
+                                <div class="input-group">
+                                    <span class="input-group-addon"><i class="fa fa-th" aria-hidden="true"></i></span>
+                                    @Html.TextBoxFor(m => m.TrxId, new { @class = "form-control", @placeholder = "Enter Trunsaction ID" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.TrxId, null, new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" style="margin: 20px auto;width: 50%;" class="btn btn-lg btn-block custom-btn-primary" value="Register"><i class="fa fa-sign-in" aria-hidden="true"></i>Submit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script type="text/javascript">
+        function getServiceFeeByPeriod(obj) {
+            var period = jQuery('#PeriodId').val();
+            var url = "/core/registration-fee/get-service-fee?period=" + period;
+            $('#service-fee-Id').val('');
+            jQuery.getJSON(url, function (totalFees) {
+                $('#service-fee-Id').val(totalFees);
+            })
+        }
+        function clearText() {
+            jQuery('#PhoneNumber,#TrxId').val('');
+        }
+
+    </script>
+}

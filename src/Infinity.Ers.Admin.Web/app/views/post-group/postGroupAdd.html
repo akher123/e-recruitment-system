@@ -1,0 +1,58 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.postGroupForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.postGroupForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="cadreTypeId" class="custom-label">Cadre Category</label>
+                            <select name="cadreTypeId" id="cadreTypeId" class="form-control" ng-model="vm.postGroup.cadreTypeId" ng-options="option.value as option.text for option in vm.cadreTypes" required >
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.postGroupForm.cadreTypeId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="pgName" class="custom-label">Post Group Name</label>
+                            <input type="text" id="pgName" class="form-control custom-form-control" ng-model="vm.postGroup.pgName" name="pgName" minlength="4" required />
+                            <p ng-show="vm.postGroupForm.pgName.$error.required" class="help-block errormsg">Post Group name is required</p>
+                            <p ng-show="vm.postGroupForm.pgName.$error.minlength" class="help-block errormsg">Minimum length 4 characters</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="pgNameBangla" class="custom-label">Post Group Name Bangla</label>
+                            <input type="text" id="pgNameBangla" class="form-control custom-form-control" ng-model="vm.postGroup.pgNameBangla" name="pgNameBangla" minlength="4"  maxlength="250" required />
+                            <p ng-show="vm.postGroupForm.pgNameBangla.$error.required" class="help-block errormsg">Post Group name is required</p>
+                            <p ng-show="vm.postGroupForm.pgNameBangla.$error.minlength" class="help-block errormsg">Minimum length 4 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="pgCode" class="custom-label">Cadre Type Code</label>
+                            <input type="text" id="pgCode" class="form-control custom-form-control" ng-model="vm.postGroup.pgCode" name="pgCode" ng-maxlength="6" required />
+                            <p ng-show="vm.postGroupForm.pgCode.$error.required" class="help-block errormsg">Cadre type code is required</p>
+                            <p ng-show="vm.postGroupForm.pgCode.$error.maxlength" class="help-block errormsg">Maximum length 6 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="description" class="custom-label">Description</label>
+                            <textarea type="text" id="description" class="form-control custom-form-control" ng-model="vm.postGroup.description" name="description" ng-maxlength="150" />
+                            <p ng-show="vm.postGroupForm.description.$error.maxlength" class="help-block errormsg">Maximum length 150 characters</p>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

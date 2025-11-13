@@ -1,0 +1,43 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.featureForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.featureForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="moduleId" class="custom-label">Module Name</label>
+                            <select name="moduleId" id="moduleId" class="form-control custom-form-control" ng-model="vm.feature.moduleId" ng-options="option.value as option.text for option in vm.modules">
+                                <option value="">--Select module--</option>
+                            </select>
+                            <p ng-show="vm.featureForm.moduleId.$error.required" class="help-block errormsg">Module is required</p>
+
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="featureName" class="custom-label">Feature Name</label>
+                            <input type="text" id="featureName" class="form-control custom-form-control" ng-model="vm.feature.featureName" name="featureName" ng-maxlength="50" required />
+                            <p ng-show="vm.featureForm.featureName.$error.required" class="help-block errormsg">Feature Name is required</p>
+                            <p ng-show="vm.featureForm.featureName.$error.maxlength" class="help-block errormsg">Maximum character 50</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="actionNgHref" class="custom-label">Action</label>
+                            <input type="text" id="featureName" class="form-control custom-form-control" ng-model="vm.feature.actionNgHref" name="actionNgHref" ng-maxlength="50" required />
+                            <p ng-show="vm.featureForm.actionNgHref.$error.required" class="help-block errormsg">Action Name is required</p>
+                            <p ng-show="vm.featureForm.actionNgHref.$error.maxlength" class="help-block errormsg">Maximum character 50</p>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

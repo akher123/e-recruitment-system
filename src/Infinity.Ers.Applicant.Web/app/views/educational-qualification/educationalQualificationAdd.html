@@ -1,0 +1,111 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.educationalQualificationForm">
+                    <div class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.educationalQualificationForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="examCategoryId" class="custom-label">Exam Title</label>
+                            <select name="examCategoryId" id="examCategoryId" class="form-control"  ng-change="vm.getExaminationByExamCategory(vm.educationQualification.examCategoryId)" ng-model="vm.educationQualification.examCategoryId" ng-options="option.value as option.text for option in vm.examCategories" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.educationalQualificationForm.examCategoryId.$error.required" class="help-block errormsg">Please select an Option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="examinationId" class="custom-label">Examination</label>
+                            <select name="examinationId" id="examinationId" class="form-control" ng-model="vm.educationQualification.examinationId" ng-change="vm.getSubjectsByExamination(vm.educationQualification.examinationId)" ng-options="option.value as option.text for option in vm.examinations" min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.educationalQualificationForm.examinationId.$error.required" class="help-block errormsg">Please select an Option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="boardId" class="custom-label">Board/Institute</label>
+                            <select name="boardId" id="boardId" class="form-control" ng-model="vm.educationQualification.boardId" ng-options="option.value as option.text for option in vm.boards" min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.educationalQualificationForm.boardId.$error.required" class="help-block errormsg">Please select an Option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="subjectid" class="custom-label">Subject/Group</label>
+                            <select name="subjectid" id="subjectid" class="form-control" ng-model="vm.educationQualification.subjectid" ng-options="option.value as option.text for option in vm.subjects" min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.educationalQualificationForm.subjectid.$error.required" class="help-block errormsg">Please select an Option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="roll" class="custom-label">Roll No.</label>
+                            <input type="text" id="roll" class="form-control custom-form-control" ng-model="vm.educationQualification.roll" name="roll" maxlength="20" required />
+                            <p ng-show="vm.educationalQualificationForm.roll.$error.required" class="help-block errormsg">Roll is required</p>
+                            <p ng-show="vm.educationalQualificationForm.roll.$error.maxlength" class="help-block errormsg">Maximum length 20 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="regNo" class="custom-label">Registration No.</label>
+                            <input type="text" id="regNo" class="form-control custom-form-control" ng-model="vm.educationQualification.regNo" name="regNo" maxlength="20" required />
+                            <p ng-show="vm.educationalQualificationForm.regNo.$error.required" class="help-block errormsg">Registration No is required</p>
+                            <p ng-show="vm.educationalQualificationForm.regNo.$error.maxlength" class="help-block errormsg">Maximum length 20 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="resultId" class="custom-label">Result</label>
+                            <select name="resultId" id="resultId" class="form-control" ng-change="vm.showGPA(vm.educationQualification.resultId)" ng-model="vm.educationQualification.resultId" ng-options="option.value as option.text for option in vm.results" min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.educationalQualificationForm.resultId.$error.required" class="help-block errormsg">Please select an Option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6" ng-show="vm.isShowGPA">
+                        <div class="form-group">
+                            <label for="gpa" class="custom-label">Gpa</label>
+                            <input min="0" max="5" id="gpa" class="form-control custom-form-control" ng-model="vm.educationQualification.gpa" name="gpa" />
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="passingYear" class="custom-label">Passing Year</label>
+                            <select name="passingYear" id="passingYear" class="form-control" ng-model="vm.educationQualification.passingYear" ng-options="option.value as option.text for option in vm.years" min="1" required>
+                                <option value="">--Select Year--</option>
+                            </select>
+                            <p ng-show="vm.educationalQualificationForm.passingYear.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6"  ng-show="vm.isShowDuration">
+                        <div class="form-group">
+                            <label for="courseDuration" class="custom-label">Duration (Year)</label>
+                            <select name="courseDuration" id="courseDuration" class="form-control" ng-model="vm.educationQualification.courseDuration" ng-options="option.value as option.text for option in vm.courseDurations">
+                                <option value="">--Select Year--</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="resultPublishDate" class="custom-label">Result Publish Date</label>
+                            <span class="input-group datepicker-bg">
+                                <input type="text" id="resultPublishDate" name="resultPublishDate" close-text="Close" class="form-control custom-form-control" uib-datepicker-popup="dd-MMM-yyyy" ng-model="vm.educationQualification.resultPublishDate" is-open="vm.resultPublishDatePopUp.opened"  alt-input-formats="altInputFormats" ng-required="true" />
+                                <span class="input-group-btn">
+                                    <button type="button" class="btn btn-default btn-datepicker" ng-click="vm.resultPublishDateOpen()"><i class="glyphicon glyphicon-calendar"></i></button>
+                                </span>
+                            </span>
+                            <span ng-show="vm.educationalQualificationForm.resultPublishDate.$error.required" class="help-block errormsg">Result Publish Date is required</span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

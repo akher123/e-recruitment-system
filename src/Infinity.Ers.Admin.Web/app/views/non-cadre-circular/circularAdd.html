@@ -1,0 +1,169 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.circularForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.circularForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="refId" class="custom-label">Ref No</label>
+                            <input readonly="readonly" style="background-color: #e5e5e5" type="text" id="refId" class="form-control custom-form-control" ng-model="vm.circular.refId" name="refId" maxlength="8" required />
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="bookRefNo" class="custom-label">Book No</label>
+                            <input type="text" id="bookRefNo" class="form-control custom-form-control" ng-model="vm.circular.bookRefNo" name="bookRefNo" ng-maxlength="250" required />
+                            <p ng-show="vm.circularForm.bookRefNo.$error.required" class="help-block errormsg">Book No  is required</p>
+                            <p ng-show="vm.circularForm.bookRefNo.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="ministryId" class="custom-label">Ministry</label>
+                            <select name="ministryId" id="ministryId" class="form-control" ng-model="vm.circular.ministryId" ng-options="option.value as option.text for option in vm.ministries" min="1" required>
+                                <option value="">--Select option--</option>
+                            </select>
+                            <p ng-show="vm.circularForm.ministryId.$error.required" class="help-block errormsg">Please select an Option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="circularTitle" class="custom-label">Title</label>
+                            <input type="text" id="circularTitle" class="form-control custom-form-control" ng-model="vm.circular.circularTitle" name="circularTitle" ng-maxlength="250" required />
+                            <p ng-show="vm.circularForm.circularTitle.$error.required" class="help-block errormsg">Title  is required</p>
+                            <p ng-show="vm.circularForm.circularTitle.$error.maxlength" class="help-block errormsg">Maximum Character 250</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="circularDate" class="custom-label">Circular Date</label>
+                            <span class="input-group datepicker-bg">
+                                <input type="text" id="circularDate" name="circularDate" close-text="Close" class="form-control custom-form-control" uib-datepicker-popup="dd-MMM-yyyy" ng-model="vm.circular.circularDate" is-open="vm.circularDatePopup.opened" datepicker-options="vm.circularDateOptions" alt-input-formats="altInputFormats" ng-required="true" />
+                                <span class="input-group-btn">
+                                    <button type="button" class="btn btn-default btn-datepicker" ng-click="vm.circularDateOpen()"><i class="glyphicon glyphicon-calendar"></i></button>
+                                </span>
+                            </span>
+                            <span ng-show="vm.circularForm.circularDate.$error.required" class="help-block">Circular Date is required</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="validUptoDate" class="custom-label">Valid Upto Date</label>
+                            <span class="input-group datepicker-bg">
+                                <input type="text" id="validUptoDate" name="validUptoDate" close-text="Close" class="form-control custom-form-control" uib-datepicker-popup="dd-MMM-yyyy" ng-model="vm.circular.validUptoDate" is-open="vm.validUptoDatePopup.opened" datepicker-options="vm.validUptoDateOptions" alt-input-formats="altInputFormats" ng-required="true" />
+                                <span class="input-group-btn">
+                                    <button type="button" class="btn btn-default btn-datepicker" ng-click="vm.validUptoDateOpen()"><i class="glyphicon glyphicon-calendar"></i></button>
+                                </span>
+                            </span>
+                            <span ng-show="vm.circularForm.validUptoDate.$error.required" class="help-block">Valid up to date is required</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="ageEstimationDate" class="custom-label">Age Estimation Date</label>
+                            <span class="input-group datepicker-bg">
+                                <input type="text" id="ageEstimationDate" name="ageEstimationDate" close-text="Close" class="form-control custom-form-control" uib-datepicker-popup="dd-MMM-yyyy" ng-model="vm.circular.ageEstimationDate" is-open="vm.ageEstimationDatePopup.opened" datepicker-options="vm.ageEstimationDateOptions" alt-input-formats="altInputFormats" ng-required="true" />
+                                <span class="input-group-btn">
+                                    <button type="button" class="btn btn-default btn-datepicker" ng-click="vm.ageEstimationDateOpen()"><i class="glyphicon glyphicon-calendar"></i></button>
+                                </span>
+                            </span>
+                            <span ng-show="vm.circularForm.ageEstimationDate.$error.required" class="help-block">Age estimation date is required</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="referenceNo" class="custom-label">Reference No</label>
+                            <input type="text" id="referenceNo" class="form-control custom-form-control" ng-model="vm.circular.circularNumber" name="referenceNo" ng-maxlength="250" required />
+                            <p ng-show="vm.circularForm.referenceNo.$error.required" class="help-block errormsg">Reference No  is required</p>
+                            <p ng-show="vm.circularForm.referenceNo.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="remarks" class="custom-label">Description</label>
+                            <input type="text" id="remarks" class="form-control custom-form-control" ng-model="vm.circular.remarks" name="remarks" ng-maxlength="250" required />
+                            <p ng-show="vm.circularForm.remarks.$error.required" class="help-block errormsg">Remarks  is required</p>
+                            <p ng-show="vm.circularForm.remarks.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label for="remarks" class="custom-label">Upload File</label>
+                            <div class="container-fluid">
+                                <div class="row">
+                                    <div nv-file-drop="" uploader="uploader">
+                                        <div class="table-wrapper table-responsive">
+                                            <div class="col-sm-12">
+                                                <h3>Upload only PDF File</h3>
+                                            </div>
+                                            <table class="table table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Name</th>
+                                                        <th ng-show="uploader.isHTML5">Size</th>
+                                                        <th ng-show="uploader.isHTML5">Progress</th>
+                                                        <th>Status</th>
+                                                        <th>Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr ng-repeat="item in uploader.queue">
+
+                                                        <td ng-show="uploader.isHTML5" nowrap>{{ item.file.size/1024/1024|number:2 }} MB</td>
+                                                        <td ng-show="uploader.isHTML5">
+                                                            <div class="progress" style="margin-bottom: 0;">
+                                                                <div class="progress-bar" role="progressbar" ng-style="{ 'width': item.progress + '%' }"></div>
+                                                            </div>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <span ng-show="item.isSuccess"><i class="glyphicon glyphicon-ok"></i></span>
+                                                            <span ng-show="item.isCancel"><i class="glyphicon glyphicon-ban-circle"></i></span>
+                                                            <span ng-show="item.isError"><i class="glyphicon glyphicon-remove"></i></span>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                            <div class="col-sm-12">
+                                                Upload progress:
+                                                <div class="progress">
+                                                    <div class="progress-bar" role="progressbar" ng-style="{ 'width': uploader.progress + '%' }"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <div class="form-group" style="min-height: 50px;">
+                                                    <div class="panel-default">
+                                                        <div ng-show="uploader.isHTML5">
+                                                            <div class="btn custom-btn-primary fileinput-button" style="display:block;">
+                                                                <input type="file" nv-file-select="" uploader="uploader" style="opacity: 1;" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-9">
+                                                <div class="pull-right">
+                                                    <button type="button" class="btn btn-success btn-s" ng-click="uploader.uploadAll()" ng-disabled="!uploader.getNotUploadedItems().length">
+                                                        <span class="glyphicon glyphicon-upload"></span> Upload
+                                                    </button>
+                                                    <button type="button" class="btn btn-danger btn-s" ng-click="uploader.clearQueue()" ng-disabled="!uploader.queue.length">
+                                                        <span class="glyphicon glyphicon-trash"></span> Remove
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

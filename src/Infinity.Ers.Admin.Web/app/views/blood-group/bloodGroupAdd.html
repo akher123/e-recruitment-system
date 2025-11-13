@@ -1,0 +1,33 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.bloodGroupForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.bloodGroupForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="name" class="custom-label">Blood Group Name</label>
+                            <input type="text" id="bgName" class="form-control custom-form-control" ng-model="vm.bloodGroup.bgName" name="bgName" maxlength="20" required />
+                            <p ng-show="vm.bloodGroupForm.bgName.$error.required" class="help-block errormsg">Blood Group  name is required</p>
+                            <p ng-show="vm.bloodGroupForm.bgName.$error.maxlength" class="help-block errormsg">Maximum length 20 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="bgCode" class="custom-label">Blood Group Code</label>
+                            <input type="text" id="bgCode" class="form-control custom-form-control" ng-model="vm.bloodGroup.bgCode" name="bgCode" maxlength="6" required />
+                            <p ng-show="vm.bloodGroupForm.bgCode.$error.required" class="help-block errormsg">Blood Group Code is required</p>
+                            <p ng-show="vm.bloodGroupForm.bgCode.$error.maxlength" class="help-block errormsg">Maximum length 6 characters</p>
+                        </div>
+                    </div>
+                  
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

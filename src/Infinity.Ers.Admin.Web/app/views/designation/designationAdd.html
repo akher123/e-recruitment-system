@@ -1,0 +1,41 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="page-header">
+                    <h2 class="warning page-header-item">{{vm.title}}</h2>
+                </div>
+                <form name="vm.designationForm">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="code" class="custom-label">Code</label>
+                            <input readonly="readonly" type="text" id="code" class="form-control custom-form-control" ng-model="vm.designation.code" name="code" maxlength="3" required />
+                            <p ng-show="vm.designationForm.code.$error.required" class="help-block errormsg">Designation Code is required</p>
+                            <p ng-show="vm.designationForm.code.$error.maxlength" class="help-block errormsg">Maximum character 6</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="name" class="custom-label"> Designation Name</label>
+                            <input type="text" id="name" class="form-control custom-form-control" ng-model="vm.designation.name" name="name" maxlength="250" required />
+                            <p ng-show="vm.designationForm.name.$error.required" class="help-block errormsg">Designation name is required</p>
+                            <p ng-show="vm.designationForm.name.$error.maxlength" class="help-block errormsg">Maximum character 250</p>
+                        </div>
+                    </div>
+                 
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="description" class="custom-label">Description</label>
+                            <textarea type="text" id="description" class="form-control custom-form-control" ng-model="vm.designation.description" name="description" maxlength="200" />
+                            <p ng-show="vm.designationForm.description.$error.maxlength" class="help-block errormsg">Maximum Character 200</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">
+                        <button type="button" class="btn custom-btn btn-info" ng-click="vm.save()" ng-disabled="vm.designationForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

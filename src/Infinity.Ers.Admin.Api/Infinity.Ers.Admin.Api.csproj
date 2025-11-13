@@ -1,0 +1,206 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{460C1B2B-CC4B-4BF0-B099-34E5B95E8CF6}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Infinity.Ers.Admin.Api</RootNamespace>
+    <AssemblyName>Infinity.Ers.Admin.Api</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Debug\Infinity.Ers.Admin.Api.xml</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=0.86.0.518, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <HintPath>..\packages\SharpZipLib.0.86.0\lib\20\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=2.0.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.2.0.2\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI, Version=2.3.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.3.0\lib\net40\NPOI.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OOXML, Version=2.3.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.3.0\lib\net40\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXml4Net, Version=2.3.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.3.0\lib\net40\NPOI.OpenXml4Net.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXmlFormats, Version=2.3.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.3.0\lib\net40\NPOI.OpenXmlFormats.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.6\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Cors, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Cors.5.2.6\lib\net45\System.Web.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.6\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.Cors, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Cors.5.2.6\lib\net45\System.Web.Http.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.Owin, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Owin.5.2.6\lib\net45\System.Web.Http.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.6\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AdminRoutePrefix.cs" />
+    <Compile Include="Controllers\AdminDashboardsController.cs" />
+    <Compile Include="Controllers\AdminFeedBacksController.cs" />
+    <Compile Include="Controllers\ApplicantResultsController.cs" />
+    <Compile Include="Controllers\ApprovalDetailsController.cs" />
+    <Compile Include="Controllers\BasicSeatPlansController.cs" />
+    <Compile Include="Controllers\BloodGroupsController.cs" />
+    <Compile Include="Controllers\BoardResultsController.cs" />
+    <Compile Include="Controllers\CadreTypesController.cs" />
+    <Compile Include="Controllers\CircularDetailsController.cs" />
+    <Compile Include="Controllers\DesignationsController.cs" />
+    <Compile Include="Controllers\EmployeesController.cs" />
+    <Compile Include="Controllers\ExamInstitutesController.cs" />
+    <Compile Include="Controllers\FaqAnswersController.cs" />
+    <Compile Include="Controllers\FaqQuestionsController.cs" />
+    <Compile Include="Controllers\MinistriesController.cs" />
+    <Compile Include="Controllers\NonCadreCircularsController.cs" />
+    <Compile Include="Controllers\CircularsController.cs" />
+    <Compile Include="Controllers\CircularTypesController.cs" />
+    <Compile Include="Controllers\CountrysController.cs" />
+    <Compile Include="Controllers\DbfExtractionsController.cs" />
+    <Compile Include="Controllers\EnbleCorsAttribute.cs" />
+    <Compile Include="Controllers\ExamSubjectsController.cs" />
+    <Compile Include="Controllers\GradesController.cs" />
+    <Compile Include="Controllers\HandicappedsController.cs" />
+    <Compile Include="Controllers\MaritalTypesController.cs" />
+    <Compile Include="Controllers\NoticeDetailsController.cs" />
+    <Compile Include="Controllers\NoticeGroupsController.cs" />
+    <Compile Include="Controllers\NoticeSubGroupsController.cs" />
+    <Compile Include="Controllers\OrganizationsController.cs" />
+    <Compile Include="Controllers\PostGroupsController.cs" />
+    <Compile Include="Controllers\DepartmentsController.cs" />
+    <Compile Include="Controllers\DistrictsController.cs" />
+    <Compile Include="Controllers\DivissionsController.cs" />
+    <Compile Include="Controllers\BoardsController.cs" />
+    <Compile Include="Controllers\EmploymentTypesController.cs" />
+    <Compile Include="Controllers\EthnicGroupsController.cs" />
+    <Compile Include="Controllers\ExamCategoriesController.cs" />
+    <Compile Include="Controllers\ExaminationCentersController.cs" />
+    <Compile Include="Controllers\ExaminationController.cs" />
+    <Compile Include="Controllers\ExamTypesController.cs" />
+    <Compile Include="Controllers\FreedomFightersController.cs" />
+    <Compile Include="Controllers\GendersController.cs" />
+    <Compile Include="Controllers\PostsController.cs" />
+    <Compile Include="Controllers\PostSubGroupsController.cs" />
+    <Compile Include="Controllers\PostSubjectsController.cs" />
+    <Compile Include="Controllers\ReligionsController.cs" />
+    <Compile Include="Controllers\ReportsController.cs" />
+    <Compile Include="Controllers\ResultsController.cs" />
+    <Compile Include="Controllers\SeatPlanDetailsController.cs" />
+    <Compile Include="Controllers\ServiceFeesController.cs" />
+    <Compile Include="Controllers\SubjectsController.cs" />
+    <Compile Include="Controllers\UpazillasController.cs" />
+    <Compile Include="Controllers\UploadFilesController.cs" />
+    <Compile Include="Models\AdminDashBoardViewModel.cs" />
+    <Compile Include="Models\ApplicantResultViewModel.cs" />
+    <Compile Include="Models\ApprovalDetailViewModel.cs" />
+    <Compile Include="Models\BasicSeatPlanViewModel.cs" />
+    <Compile Include="Models\BoardResultViewModel.cs" />
+    <Compile Include="Models\CadreTypeViewModel.cs" />
+    <Compile Include="Models\CircularDetailViewModel.cs" />
+    <Compile Include="Models\CircularViewModel.cs" />
+    <Compile Include="Models\DistrictViewModel.cs" />
+    <Compile Include="Models\EmployeeViewModel.cs" />
+    <Compile Include="Models\ExaminationViewModel.cs" />
+    <Compile Include="Models\ExamSubjectViewModel.cs" />
+    <Compile Include="Models\FaqAnswerViewModel.cs" />
+    <Compile Include="Models\NoticeSubGroupViewModel.cs" />
+    <Compile Include="Models\NoticeViewModel.cs" />
+    <Compile Include="Models\PostGroupViewModel.cs" />
+    <Compile Include="Models\PostSubGroupViewModel.cs" />
+    <Compile Include="Models\PostSubjectViewModel.cs" />
+    <Compile Include="Models\PostViewModel.cs" />
+    <Compile Include="Models\ResultViewModel.cs" />
+    <Compile Include="Models\SeatPlanDetailViewModel.cs" />
+    <Compile Include="Models\SubjectViewModel.cs" />
+    <Compile Include="Models\UpazillaViewModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Infinity.Ers.Api.Core\Infinity.Ers.Api.Core.csproj">
+      <Project>{975b5546-2948-462e-924e-9d327a36eb38}</Project>
+      <Name>Infinity.Ers.Api.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Infinity.Ers.Applicant.Api\Infinity.Ers.Applicant.Api.csproj">
+      <Project>{004DBD31-FB16-4E23-A46D-738443EB1792}</Project>
+      <Name>Infinity.Ers.Applicant.Api</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Infinity.Ers.ApplicationService\Infinity.Ers.ApplicationService.csproj">
+      <Project>{9d1eb9d3-daac-46b0-bb30-6669cc7242e2}</Project>
+      <Name>Infinity.Ers.ApplicationService</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Infinity.Ers.Configuration\Infinity.Ers.Configuration.csproj">
+      <Project>{748102B5-6482-4C1B-B486-A4945FE8DDDC}</Project>
+      <Name>Infinity.Ers.Configuration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Infinity.Ers.Data\Infinity.Ers.Data.csproj">
+      <Project>{0f6dbe2f-4c7b-4b36-81a1-6dcfb61a0585}</Project>
+      <Name>Infinity.Ers.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Infinity.Ers.Dbf\Infinity.Ers.Dbf.csproj">
+      <Project>{cae7e8c0-7cbf-4ab3-83cb-12d907609327}</Project>
+      <Name>Infinity.Ers.Dbf</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Infinity.Ers.Shared\Infinity.Ers.Shared.csproj">
+      <Project>{32f92eea-af33-46e8-af45-de4c401ac6a6}</Project>
+      <Name>Infinity.Ers.Shared</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

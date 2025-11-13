@@ -1,0 +1,41 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.examTypeTypeForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.examTypeTypeForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="name" class="custom-label">ExamType Name</label>
+                            <input type="text" id="name" class="form-control custom-form-control" ng-model="vm.examType.name" name="name" maxlength="250" required />
+                            <p ng-show="vm.examTypeTypeForm.name.$error.required" class="help-block errormsg">Exam type name is required</p>
+                            <p ng-show="vm.examTypeTypeForm.name.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="examTypeCode" class="custom-label">ExamType Code</label>
+                            <input type="text" id="examTypeCode" class="form-control custom-form-control" ng-model="vm.examType.examTypeCode" name="examTypeCode" maxlength="6" required />
+                            <p ng-show="vm.examTypeTypeForm.examTypeCode.$error.required" class="help-block errormsg">Exam type code is required</p>
+                            <p ng-show="vm.examTypeTypeForm.examTypeCode.$error.maxlength" class="help-block errormsg">Maximum length 6 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="remarks" class="custom-label">Description</label>
+                            <textarea type="text" id="remarks" class="form-control custom-form-control" ng-model="vm.examType.remarks" name="remarks" maxlength="200" required />
+                            <p ng-show="vm.examTypeTypeForm.remarks.$error.required" class="help-block errormsg">Description  is required</p>
+                            <p ng-show="vm.examTypeTypeForm.remarks.$error.maxlength" class="help-block errormsg">Maximum length 200 characters</p>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

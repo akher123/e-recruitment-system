@@ -1,0 +1,129 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="page-header">
+                    <h2 class="warning page-header-item">{{vm.title}}</h2>
+                    <button class="btn custom-btn custom-btn-primary pull-right" type="button" data-ng-click="vm.addApplicant()"><span class="glyphicon glyphicon-user"></span>{{vm.buttonText}}</button>
+                </div>
+                <div class="table-wrapper table-responsive">
+                    <table class="table table-hover table-striped">
+                        <tbody>
+                            <tr>
+                                <td style="font-weight:bold">Applicant's Name</td>
+                                <td>{{vm.applicant.applicantName}}</td>
+                                <td style="font-weight:bold">আবেদনকারীর নাম</td>
+                                <td>{{vm.applicant.applicantNameBangla}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Mother's Name</td>
+                                <td>{{vm.applicant.motherName}}</td>
+                                <td style="font-weight:bold">মাতার নাম</td>
+                                <td>{{vm.applicant.motherNameBangla}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Father's Name</td>
+                                <td>{{vm.applicant.fatherName}}</td>
+                                <td style="font-weight:bold">পিতার নাম</td>
+                                <td>{{vm.applicant.fatherNameBangla}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Gender</td>
+                                <td>{{vm.applicant.gender.name}}</td>
+                                <td style="font-weight:bold">Date Of Birth</td>
+                                <td>{{vm.applicant.dateOfBirth| date:'dd-MMM-yyyy'}} ({{vm.applicant.age}})</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Ethnic Minority</td>
+                                <td>{{vm.applicant.ethnicGroup.name}}</td>
+                                <td style="font-weight:bold">Freedom Fighter</td>
+                                <td>{{vm.applicant.freedomFighter.name}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Marital Status</td>
+                                <td>{{vm.applicant.maritalType.name}}</td>
+                                <td style="font-weight:bold">Height</td>
+                                <td ><span ng-if="vm.applicant.height!=0">{{vm.applicant.height}}&nbsp;Inches</span></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Weight</td>
+                                <td ><span ng-if="vm.applicant.weight!=0">{{vm.applicant.weight}}&nbsp;Kg</span></td>
+                                <td style="font-weight:bold">Chest Width</td>
+                                <td ><span ng-if="vm.applicant.chestWidth!=0">{{vm.applicant.chestWidth}} &nbsp;Inches</span></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Nationality</td>
+                                <td>{{vm.applicant.country.nationality}}</td>
+                                <td style="font-weight:bold">National ID</td>
+                                <td>{{vm.applicant.nationalId}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Handicapped</td>
+                                <td>{{vm.applicant.handicapped.name}}</td>
+                                <td style="font-weight:bold">Mobile Number</td>
+                                <td>{{vm.applicant.mobileNumber}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold"> Alternate Mobile No.</td>
+                                <td>{{vm.applicant.alterMobileNumber}}</td>
+                                <td style="font-weight:bold">Email</td>
+                                <td class="text-lowercase">{{vm.applicant.email}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <br />
+                <div class="page-header">
+                    <h2 class="warning page-header-item">Address</h2>
+                </div>
+                <div class="table-wrapper table-responsive">
+                    <table class="table table-hover table-striped">
+                        <tbody>
+                            <tr>
+                                <td></td>
+                                <td><b>Present Address</b></td>
+                                <td><b>Permanent Address</b></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Care Of</td>
+                                <td>{{vm.applicant.address1.careOf}}</td>
+                                <td>{{vm.applicant.address.careOf}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Village/Town/Road/House/Flat No.</td>
+                                <td>{{vm.applicant.address1.addressDetail}}</td>
+                                <td>{{vm.applicant.address.addressDetail}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">District</td>
+                                <td>
+                                    {{vm.applicant.address1.district.name}}
+                                </td>
+                                <td>
+                                    {{vm.applicant.address.district.name}}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Upazila/P.S</td>
+                                <td>
+                                    {{vm.applicant.address1.upazilla.name}}
+                                </td>
+                                <td>{{vm.applicant.address.upazilla.name}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Post Office</td>
+                                <td>{{vm.applicant.address1.postOfficeName}}</td>
+                                <td>{{vm.applicant.address.postOfficeName}}</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">Post Code</td>
+                                <td>{{vm.applicant.address1.postCode}}</td>
+                                <td>{{vm.applicant.address.postCode}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

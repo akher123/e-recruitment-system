@@ -1,0 +1,42 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.membershipForm">
+                    <div class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">Frequently Asked Questions (FAQ)</h2>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="faqQuestionId" class="custom-label">Questions</label>
+                            <select id="faqQuestionId" class="form-control" ng-model="vm.faqQuestion.faqQuestionId" name="organizationId" ng-change="vm.getFaqAnswerByQuestion(vm.faqQuestion.faqQuestionId)" ng-options="option.value as option.text for option in  vm.questions " min="1" required>
+                                <option value="">--Select an Option--</option>
+                            </select>
+                            <p ng-show="vm.faqQuestionForm.faqQuestionId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="row" ng-show="vm.answers.length>0">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="table-wrapper table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead>
+                            <tr>
+                                <th>Answer</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="answer in vm.answers">
+                                <td>{{answer.answer}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

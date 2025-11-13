@@ -1,0 +1,53 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.postSubGroupForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.postSubGroupForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="postGroupId" class="custom-label">Post Group</label>
+                            <select name="postGroupId" id="postGroupId" class="form-control" ng-model="vm.postSubGroup.postGroupId" ng-options="option.value as option.text for option in vm.postGroups" required>
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.postSubGroupForm.postGroupId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="psgName" class="custom-label">Post Sub Group Name</label>
+                            <input type="text" id="psgName" class="form-control custom-form-control" ng-model="vm.postSubGroup.psgName" name="psgName" ng-maxlength="250" minlength="4" required />
+                            <p ng-show="vm.postSubGroupForm.psgName.$error.required" class="help-block errormsg">Post Sub Group Name is required</p>
+                            <p ng-show="vm.postSubGroupForm.psgName.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                            <p ng-show="vm.postSubGroupForm.psgName.$error.minlength" class="help-block errormsg">Minimum length 4 characters</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="psgNameBangla" class="custom-label">Post Sub Group Name Bangla</label>
+                            <input type="text" id="psgNameBangla" class="form-control custom-form-control" ng-model="vm.postSubGroup.psgNameBangla" name="psgNameBangla" minlength="4" ng-maxlength="250" required />
+                            <p ng-show="vm.postSubGroupForm.psgNameBangla.$error.required" class="help-block errormsg">Post Sub Group Name Bangla is required</p>
+                            <p ng-show="vm.postSubGroupForm.psgNameBangla.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                            <p ng-show="vm.postSubGroupForm.psgNameBangla.$error.minlength" class="help-block errormsg">Minimum length 4 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="psgCode" class="custom-label">Cadre Code</label>
+                            <input type="text" id="pgCode" class="form-control custom-form-control" ng-model="vm.postSubGroup.psgCode" name="psgCode" ng-maxlength="6" required />
+                            <p ng-show="vm.postSubGroupForm.psgCode.$error.required" class="help-block errormsg">Cadre Code is required</p>
+                            <p ng-show="vm.postSubGroupForm.psgCode.$error.maxlength" class="help-block errormsg">Maximum length 6 characters</p>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

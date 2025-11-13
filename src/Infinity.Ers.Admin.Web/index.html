@@ -1,0 +1,323 @@
+﻿<!DOCTYPE html>
+<html data-ng-app="app">
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no" />
+    <title ng-bind="title">E-Recruitment</title>
+    <base href="/" />
+    <link rel="shortcut icon" href="Images/BNSLogo-favicon.png">
+    <link href="https://fonts.googleapis.com/css?family=Oxygen:300,400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700,800" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Titillium+Web:300,400,400i,600,700" rel="stylesheet">
+    <style>
+        /* This helps the ng-show/ng-hide animations start at the right place. */
+        /* Since Angular has this but needs to load, this gives us the class early. */
+        .ng-hide {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div ng-include="'app/layout/shell.html'"></div>
+
+    <link href="Content/bootstrap.min.css" rel="stylesheet" />
+
+    <link href="Content/font-awesome.min.css" rel="stylesheet" />
+    <link href="Content/toastr.css" rel="stylesheet" />
+    <link href="Content/ui-bootstrap-csp.css" rel="stylesheet" />
+    <link href="Content/themes/base/all.css" rel="stylesheet" />
+    <link href="Content/addmin/style.css" rel="stylesheet" />
+
+    <link href="Content/angucomplete-alt.css" rel="stylesheet" />
+
+    <link href="Content/addmin/site.css" rel="stylesheet" />
+    <link href="Content/addmin/responsive.css" rel="stylesheet" />
+
+
+    <!-- vendor script -->
+    <script src="Scripts/jquery-3.2.1.min.js"></script>
+    <script src="Scripts/jquery-ui-1.12.1.min.js"></script>
+
+    <script src="Scripts/angular.min.js"></script>
+    <script src="Scripts/angular-messages.js"></script>
+    <script src="Scripts/angular-route.min.js"></script>
+    <script src="Scripts/angular-sanitize.min.js"></script>
+    <script src="Scripts/angular-animate.min.js"></script>
+    <script src="Scripts/angular-resource.min.js"></script>
+    <script src="Scripts/angular-cookies.js"></script>
+    <script src="Scripts/angular-ui/ui-bootstrap.js"></script>
+    <script src="Scripts/angular-ui/ui-bootstrap-tpls.js"></script>
+    <script src="Scripts/AngularUI/ui-router.js"></script>
+    <script src="Scripts/angular-ui/ui-utils.js"></script>
+    <script src="Scripts/angular-ui/ui-utils-ieshiv.js"></script>
+    <script src="Scripts/bootstrap.min.js"></script>
+    <script src="Scripts/toastr.min.js"></script>
+    <script src="Scripts/spin.min.js"></script>
+
+    <script src="Scripts/oidc-token-manager/oidc-token-manager.min.js"></script>
+
+
+    <script src="Scripts/angular-file-upload.min.js"></script>
+    <script src="Scripts/ngComboDatePicker.min.js"></script>
+    <script src="Scripts/angucomplete-alt.js"></script>
+    <script src="Scripts/custom.js"></script>
+
+    <!-- Infinity script -->
+    <script src="app/app.js"></script>
+    <script src="app/routes.js"></script>
+    <script src="app/common/common.services.js"></script>
+    <script src="app/common/common.js"></script>
+    <script src="app/common/config.js"></script>
+    <script src="app/common/spinner.js"></script>
+    <script src="app/directives/directives.js"></script>
+    <script src="app/services/identityDataConstants.js"></script>
+    <script src="app/services/downloadService.js"></script>
+    <script src="app/services/requestCounterService.js"></script>
+    <script src="app/services/notificationService.js"></script>
+    <script src="app/services/apiHttpService.js"></script>
+    <script src="app/services/dataConstants.js"></script>
+    <script src="app/services/dateConstants.js"></script>
+
+    <script src="app/layout/shellController.js"></script>
+    <script src="app/layout/topNavigationController.js"></script>
+    <script src="app/layout/leftSideBarNavigationController.js"></script>
+
+
+    <script src="app/services/userService.js"></script>
+    <script src="app/views/user/usersController.js"></script>
+    <script src="app/views/user/userAddController.js"></script>
+    <script src="app/views/user-role/userRolesController.js"></script>
+
+    <script src="app/services/roleService.js"></script>
+    <script src="app/views/role/rolesController.js"></script>
+    <script src="app/views/role/roleAddController.js"></script>
+    <script src="app/views/role-feature/roleFeaturesController.js"></script>
+
+    <script src="app/services/moduleService.js"></script>
+    <script src="app/views/module/modulesController.js"></script>
+    <script src="app/views/module/moduleAddController.js"></script>
+
+    <script src="app/services/featureService.js"></script>
+    <script src="app/views/feature/featuresController.js"></script>
+    <script src="app/views/feature/featureAddController.js"></script>
+
+    <script src="app/services/circularService.js"></script>
+    <script src="app/views/circular/circularsController.js"></script>
+    <script src="app/views/circular/circularAddController.js"></script>
+
+    <script src="app/services/circularDetailService.js"></script>
+    <script src="app/views/circular-detail/circularDetailsController.js"></script>
+    <script src="app/views/circular-detail/circularDetailAddController.js"></script>
+
+    <script src="app/views/non-cadre-circular-detail/nonCadreCircularDetailsController.js"></script>
+    <script src="app/views/non-cadre-circular-detail/nonCadreCircularDetailAddController.js"></script>
+
+    <script src="app/services/noneCadreCircularService.js"></script>
+    <script src="app/views/non-cadre-circular/nonCadreCircularsController.js"></script>
+    <script src="app/views/non-cadre-circular/nonCadreCircularAddController.js"></script>
+
+
+    <script src="app/services/postGroupService.js"></script>
+    <script src="app/views/post-group/postGroupsController.js"></script>
+    <script src="app/views/post-group/postGroupAddController.js"></script>
+
+    <script src="app/services/postSubGroupService.js"></script>
+    <script src="app/views/post-sub-group/postSubGroupsController.js"></script>
+    <script src="app/views/post-sub-group/postSubGroupAddController.js"></script>
+
+    <script src="app/services/examTypeService .js"></script>
+    <script src="app/views/exam-type/examTypesController.js"></script>
+    <script src="app/views/exam-type/examTypeAddController.js"></script>
+
+    <script src="app/services/examinationCenterService.js"></script>
+    <script src="app/views/examination-center/examinationCentersController.js"></script>
+    <script src="app/views/examination-center/examinationCenterAddController.js"></script>
+
+
+    <script src="app/services/departmentService.js"></script>
+    <script src="app/views/department/departmentsController.js"></script>
+    <script src="app/views/department/departmentAddController.js"></script>
+
+
+    <script src="app/services/boardService.js"></script>
+    <script src="app/views/board/boardsController.js"></script>
+    <script src="app/views/board/boardAddController.js"></script>
+
+    <script src="app/services/divissionService.js"></script>
+    <script src="app/views/divission/divissionsController.js"></script>
+    <script src="app/views/divission/divissionAddController.js"></script>
+
+    <script src="app/services/ethnicGroupService.js"></script>
+    <script src="app/views/ethnic-group/ethnicGroupsController.js"></script>
+    <script src="app/views/ethnic-group/ethnicGroupAddController.js"></script>
+
+    <script src="app/services/freedomFighterService.js"></script>
+    <script src="app/views/freedom-fighter/freedomFightersController.js"></script>
+    <script src="app/views/freedom-fighter/freedomFighterAddController.js"></script>
+
+    <script src="app/services/districtService.js"></script>
+    <script src="app/views/district/districtsController.js"></script>
+    <script src="app/views/district/districtAddController.js"></script>
+
+    <script src="app/services/upazillaService.js"></script>
+    <script src="app/views/upazilla/upazillasController.js"></script>
+    <script src="app/views/upazilla/upazillaAddController.js"></script>
+
+    <script src="app/services/genderService.js"></script>
+    <script src="app/views/gender/gendersController.js"></script>
+    <script src="app/views/gender/genderAddController.js"></script>
+
+    <script src="app/services/gradeService.js"></script>
+    <script src="app/views/grade/gradesController.js"></script>
+    <script src="app/views/grade/gradeAddController.js"></script>
+
+    <script src="app/services/examCategoryService.js"></script>
+    <script src="app/views/exam-category/examCategoriesController.js"></script>
+    <script src="app/views/exam-category/examCategoryAddController.js"></script>
+
+    <script src="app/services/examinationService.js"></script>
+    <script src="app/views/examination/examinationsController.js"></script>
+    <script src="app/views/examination/examinationAddController.js"></script>
+
+    <script src="app/services/employmentTypeService.js"></script>
+    <script src="app/views/employment-type/employmentTypesController.js"></script>
+    <script src="app/views/employment-type/employmentTypeAddController.js"></script>
+
+    <script src="app/services/postService.js"></script>
+    <script src="app/views/post/postsController.js"></script>
+    <script src="app/views/post/postAddController.js"></script>
+
+    <script src="app/services/subjectService.js"></script>
+    <script src="app/views/subject/subjectsController.js"></script>
+    <script src="app/views/subject/subjectAddController.js"></script>
+
+    <script src="app/services/handicappedService.js"></script>
+    <script src="app/views/handicapped/handicappedsController.js"></script>
+    <script src="app/views/handicapped/handicappedAddController.js"></script>
+
+    <script src="app/services/postSubjectService.js"></script>
+    <script src="app/views/post-subject/postSubjectsController.js"></script>
+
+    <script src="app/services/bloodGroupService.js"></script>
+    <script src="app/views/blood-group/bloodGroupsController.js"></script>
+    <script src="app/views/blood-group/bloodGroupAddController.js"></script>
+
+    <script src="app/services/organizationService.js"></script>
+    <script src="app/views/organization/organizationsController.js"></script>
+    <script src="app/views/organization/organizationAddController.js"></script>
+
+    <script src="app/services/religionService.js"></script>
+    <script src="app/views/religion/religionsController.js"></script>
+    <script src="app/views/religion/religionAddController.js"></script>
+
+    <script src="app/services/resultService.js"></script>
+    <script src="app/views/result/resultsController.js"></script>
+    <script src="app/views/result/resultAddController.js"></script>
+
+    <script src="app/services/maritalTypeService.js"></script>
+    <script src="app/views/marital-type/maritalTypesController.js"></script>
+    <script src="app/views/marital-type/maritalTypeAddController.js"></script>
+
+
+    <script src="app/services/countryService.js"></script>
+    <script src="app/views/country/countrysController.js"></script>
+    <script src="app/views/country/countryAddController.js"></script>
+
+
+
+    <script src="app/services/examSubjectService.js"></script>
+    <script src="app/views/exam-subject/examSubjectsController.js"></script>
+    <script src="app/views/exam-subject/examSubjectAddController.js"></script>
+
+    <script src="app/services/cadreTypeService.js"></script>
+    <script src="app/views/cadre-type/cadreTypesController.js"></script>
+    <script src="app/views/cadre-type/cadreTypeAddController.js"></script>
+
+    <script src="app/services/reportService.js"></script>
+    <script src="app/views/report/reportsController.js"></script>
+
+    <script src="app/services/dashboardService.js"></script>
+    <script src="app/views/dashboard/dashboardsController.js"></script>
+    <script src="app/views/dashboard/cadreDetailsController.js"></script>
+    <script src="app/views/dashboard/nonCadreDetailsController.js"></script>
+
+    <script src="app/services/dbfExtractionService.js"></script>
+    <script src="app/views/dbf-extraction/dbfExtractionsController.js"></script>
+
+    <script src="app/services/designationService.js"></script>
+    <script src="app/views/designation/designationsController.js"></script>
+    <script src="app/views/designation/designationAddController.js"></script>
+
+    <script src="app/services/employeeService.js"></script>
+    <script src="app/views/employee/employeesController.js"></script>
+    <script src="app/views/employee/employeeAddController.js"></script>
+
+    <script src="app/services/approvalDetailService.js"></script>
+    <script src="app/views/approval-detail/cadreCircularApprovalsController.js"></script>
+    <script src="app/views/approval-detail/nonCadreCircularApprovalsController.js"></script>
+    <script src="app/views/approval-detail/approvalDetailController.js"></script>
+
+    <script src="app/services/examInstituteService.js"></script>
+    <script src="app/views/exam-institute/examInstitutesController.js"></script>
+    <script src="app/views/exam-institute/examInstituteAddController.js"></script>
+
+    <script src="app/services/ministryService.js"></script>
+    <script src="app/views/ministry/ministriesController.js"></script>
+    <script src="app/views/ministry/ministryAddController.js"></script>
+
+    <script src="app/services/applicantResultService.js"></script>
+    <script src="app/views/applicant-result/applicantResultsController.js"></script>
+    <script src="app/views/applicant-result/applicantResultAddController.js"></script>
+    <script src="app/views/applicant-temp-result/applicantTempResultsController.js"></script>
+
+    <script src="app/services/faqQuestionService.js"></script>
+    <script src="app/views/faq-question/faqQuestionsController.js"></script>
+    <script src="app/views/faq-question/faqQuestionAddController.js"></script>
+
+    <script src="app/services/faqAnswerService.js"></script>
+    <script src="app/views/faq-answer/faqAnswersController.js"></script>
+    <script src="app/views/faq-answer/faqAnswerAddController.js"></script>
+
+    <script src="app/views/active-circular/activeCircularsController.js"></script>
+
+    <script src="app/services/noticeGroupService.js"></script>
+    <script src="app/views/notice-group/noticeGroupsController.js"></script>
+    <script src="app/views/notice-group/noticeGroupAddController.js"></script>
+
+    <script src="app/services/noticeSubGroupService.js"></script>
+    <script src="app/views/notice-sub-group/noticeSubGroupsController.js"></script>
+    <script src="app/views/notice-sub-group/noticeSubGroupAddController.js"></script>
+
+    <script src="app/services/noticeDetailService.js"></script>
+    <script src="app/views/notice-detail/noticeDetailsController.js"></script>
+    <script src="app/views/notice-detail/noticeDetailAddController.js"></script>
+
+    <script src="app/services/boardResultService.js"></script>
+    <script src="app/views/board-result/boardResultsController.js"></script>
+    <script src="app/views/board-result/boardResultAddController.js"></script>
+
+    <script src="app/services/feedBackService.js"></script>
+    <script src="app/views/feed-back/feedBacksController.js"></script>
+
+
+    <script src="app/services/basicSeatPlanService.js"></script>
+    <script src="app/views/basic-seat-plan/basicSeatPlansController.js"></script>
+    <script src="app/views/basic-seat-plan/basicSeatPlanAddController.js"></script>
+
+    <script src="app/services/seatPlanDetailService.js"></script>
+    <script src="app/views/seat-plan-detail/seatPlanDetailsController.js"></script>
+    <script src="app/views/seat-plan-detail/seatPlanDetailAddController.js"></script>
+
+    <script src="app/views/circular-wise-applicant/circularWiseApplicantsController.js"></script>
+    <script src="app/views/report/circular-status/circularStatusController.js"></script>
+    <script src="app/views/report/circular-status/nonCadreCircularStatusController.js"></script>
+
+    <script src="app/services/serviceFeeService.js"></script>
+    <script src="app/views/service-fee/serviceFeesController.js"></script>
+    <script src="app/views/service-fee/serviceFeeAddController.js"></script>
+</body>
+</html>
+
+

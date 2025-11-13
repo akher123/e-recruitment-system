@@ -1,0 +1,33 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.employmentTypeForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.employmentTypeForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="name" class="custom-label">EmploymentType Name</label>
+                            <input type="text" id="name" class="form-control custom-form-control" ng-model="vm.employmentType.name" name="name" maxlength="250" required />
+                            <p ng-show="vm.employmentTypeForm.name.$error.required" class="help-block errormsg">EmploymentType name is required</p>
+                            <p ng-show="vm.employmentTypeForm.name.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="employmentTypeCode" class="custom-label">EmploymentType Code</label>
+                            <input type="text" id="employmentTypeCode" class="form-control custom-form-control" ng-model="vm.employmentType.employmentTypeCode" name="employmentTypeCode" maxlength="6" required />
+                            <p ng-show="vm.employmentTypeForm.employmentTypeCode.$error.required" class="help-block errormsg">EmploymentType code is required</p>
+                            <p ng-show="vm.employmentTypeForm.employmentTypeCode.$error.maxlength" class="help-block errormsg">Maximum length 6 characters</p>
+                        </div>
+                    </div>
+                  
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

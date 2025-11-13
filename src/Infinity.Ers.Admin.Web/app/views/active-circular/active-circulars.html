@@ -1,0 +1,44 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="page-header">
+                    <h3 class="warning page-header-item">Varify Applicant Eligible Post For Active Circualrs</h3>
+                </div>
+                <div class="table-wrapper table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Circular ID</th>
+                                <th>BookRef No</th>
+                                <th>Ministry</th>
+                                <th>Title</th>
+                                <th>Circular Date</th>
+                                <th>Eligible</th>
+                                <th>Applicant ID</th>
+                                <th class="text-right">Download</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="circular in   vm.activeCirculars">
+                                <td class="text-left"><circular-type circular-type={{circular.circularType}}></circular-type></td>
+                                <td>{{circular.refId}}</td>
+                                <td>{{circular.circularNumber}}</td>
+                                <td>{{circular.ministry.name}}</td>
+                                <td>{{circular.circularTitle}}</td>
+                                <td>{{circular.circularDate|date :"dd-MMM-yyyy" }}</td>
+                                <td><input type="checkbox"  ng-model="circular.isActive" /></td>
+                                <td><input type="text"  ng-model="circular.userRefId" min="16" required  placeholder="Enter 16 character user ID"/></td>
+                                <td><input type="button" class="btn btn-info" value="PDF"  ng-click="vm.downloadReport(circular)"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+</div>
+
+

@@ -1,0 +1,40 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.religionForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.religionForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="name" class="custom-label">Religion Name</label>
+                            <input type="text" id="Name" class="form-control custom-form-control" ng-model="vm.religion.name" name="Name" maxlength="150" required />
+                            <p ng-show="vm.religionForm.Name.$error.required" class="help-block errormsg">Religion  name is required</p>
+                            <p ng-show="vm.religionForm.Name.$error.maxlength" class="help-block errormsg">Maximum length 150 characters </p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="Code" class="custom-label">Religion Code</label>
+                            <input type="text" id="Code" class="form-control custom-form-control" ng-model="vm.religion.code" name="Code" maxlength="6" required />
+                            <p ng-show="vm.religionForm.Code.$error.required" class="help-block errormsg">Religion code is required</p>
+                            <p ng-show="vm.religionForm.Code.$error.maxlength" class="help-block errormsg">Maximum length 6 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="description" class="custom-label">Description</label>
+                            <input type="text" id="description" class="form-control custom-form-control" ng-model="vm.religion.description" name="description" maxlength="150" />
+                            <p ng-show="vm.religionForm.description.$error.maxlength" class="help-block errormsg">Maximum length 150 characters</p>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

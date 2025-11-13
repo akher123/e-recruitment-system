@@ -1,0 +1,101 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.postForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.upazillaForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="postGroupId" class="custom-label">Post Group </label>
+                            <select name="postGroupId" id="postGroupId" class="form-control" ng-model="vm.postGroupId" ng-change="vm.getPostSubGroups(vm.postGroupId)" ng-options="option.value as option.text for option in vm.postGroups" min="1" required>
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.postForm.postGroupId.$error.required" class="help-block errormsg">Please an option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="postSubGroupId" class="custom-label">Post Sub Group</label>
+                            <select name="postSubGroupId" idpostSubGroupIddistrictId" class="form-control" ng-model="vm.post.postSubGroupId" ng-options="option.value as option.text for option in vm.postSubGroups" min="1" required>
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.postForm.postSubGroupId.$error.required" class="help-block errormsg">Please an option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="gradeId" class="custom-label">Grade</label>
+                            <select name="gradeId" id="gradeId" class="form-control" ng-model="vm.post.gradeId" ng-options="option.value as option.text for option in vm.grades" min="1" required>
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.postForm.gradeId.$error.required" class="help-block errormsg">Please an option</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="postName" class="custom-label">Post Name</label>
+                            <input type="text" id="postName" class="form-control custom-form-control" ng-model="vm.post.postName" name="postName" ng-maxlength="250" required />
+                            <p ng-show="vm.postForm.postName.$error.required" class="help-block errormsg">Post Name is required</p>
+                            <p ng-show="vm.postForm.postName.$error.maxlength" class="help-block errormsg">Maximum length 50 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="postNameBan" class="custom-label">Post Name(Bangla)</label>
+                            <input type="text" id="postName" class="form-control custom-form-control" ng-model="vm.post.postNameBan" name="postNameBan" ng-maxlength="250" />
+                            <p ng-show="vm.postForm.postNameBan.$error.maxlength" class="help-block errormsg">Maximum length 50 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="postCode" class="custom-label">Post Code</label>
+                            <input type="text" id="postCode" class="form-control custom-form-control" ng-model="vm.post.postCode" name="postCode" maxlength="6" required />
+                            <p ng-show="vm.postForm.postCode.$error.required" class="help-block errormsg">Post Code is required</p>
+                            <p ng-show="vm.postForm.postCode.$error.maxlength" class="help-block errormsg">Maximum length 6 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="serialCode" class="custom-label">Serial ID</label>
+                            <input type="text" id="serialCode" class="form-control custom-form-control" ng-model="vm.post.serialCode" name="serialCode" />
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="ageLimitFrom" class="custom-label">Age Limit From</label>
+                            <input type="text" id="ageLimitFrom" class="form-control custom-form-control" ng-model="vm.post.ageLimitFrom" name="ageLimitFrom" min=21 required />
+                            <p ng-show="vm.postForm.ageLimitFrom.$error.required" class="help-block errormsg">Age limit from is required</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="ageLimitTo" class="custom-label">Age Limit to</label>
+                            <input type="text" id="ageLimitTo" class="form-control custom-form-control" ng-model="vm.post.ageLimitTo" name="ageLimitTo" min=30 required />
+                            <p ng-show="vm.postForm.ageLimitTo.$error.required" class="help-block errormsg">Age limit to is required</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="quata" class="custom-label">Freedom Fighter Quota</label>
+                            <input type="text" id="quata" class="form-control custom-form-control" ng-model="vm.post.quata" name="quata" required />
+                            <p ng-show="vm.postForm.quata.$error.required" class="help-block errormsg">Quota value is required</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="minorityQuata" class="custom-label">Minority Quota</label>
+                            <input type="text" id="minorityQuata" class="form-control custom-form-control" ng-model="vm.post.minorityQuata" name="minorityQuata" required />
+                            <p ng-show="vm.postForm.minorityQuata.$error.required" class="help-block errormsg">Minority Quota value is required</p>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

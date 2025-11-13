@@ -1,0 +1,144 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body dashboard-wrapper">
+                <div class="page-header">
+                    <h2 class="warning page-header-item">Dashboard</h2>
+                </div>
+                <marquee style="color:red; font-weight:bold;" ng-if="vm.applicantDashboard.total<100">*Please complete your profile 100% to get circular notification.</marquee>
+                <div class="row">
+                    <div class="table-responsive col-md-6">
+                        <table class="table-wrapper table table-hover table-striped">
+                            <thead>
+                                <tr>
+                                    <th colspan="2">Profile Completeness  <span class="badge pull-right ng-binding" ng-style="{ 'background-color' : (vm.applicantDashboard.total == 100) ? 'green' : 'red' }"> {{vm.applicantDashboard.total}}% </span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight:bold">Personal</td>
+                                    <td><span class="badge pull-right ng-binding" ng-style="{ 'background-color' : (vm.applicantDashboard.personal == 100) ? 'green' : 'red' }">{{vm.applicantDashboard.personal}}%</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:bold">Address</td>
+                                    <td><span class="badge pull-right ng-binding" ng-style="{ 'background-color' : (vm.applicantDashboard.address == 100) ? 'green' : 'red' }">{{vm.applicantDashboard.address}}%</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:bold">Education</td>
+                                    <td><span class="badge pull-right ng-binding" ng-style="{ 'background-color' : (vm.applicantDashboard.education == 100) ? 'green' : 'red' }">{{vm.applicantDashboard.education}}%</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:bold">Image</td>
+                                    <td><span class="badge pull-right ng-binding" ng-style="{ 'background-color' : (vm.applicantDashboard.imageUrl == 100) ? 'green' : 'red' }">{{vm.applicantDashboard.imageUrl}}%</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:bold">Signature</td>
+                                    <td><span class="badge pull-right ng-binding" ng-style="{ 'background-color' : (vm.applicantDashboard.signatureUrl == 100) ? 'green' : 'red' }">{{vm.applicantDashboard.signatureUrl}}%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-responsive col-md-6">
+                        <table class="table-wrapper table table-hover table-striped">
+                            <thead>
+                                <tr>
+                                    <th colspan="2">Current Circulars</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight:bold">Cadre Circulars</td>
+                                    <td><span class="badge pull-right ng-binding" ng-style="{ 'background-color' : (vm.applicantDashboard.noOfCadreCircular == 0) ? 'gray' : 'red' }">{{vm.applicantDashboard.noOfCadreCircular}}</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:bold">Non-cadre Circulars</td>
+                                    <td><span class="badge pull-right ng-binding" ng-style="{ 'background-color' : (vm.applicantDashboard.noOfNonCadreCircular == 0) ? 'gray' : 'red' }">{{vm.applicantDashboard.noOfNonCadreCircular}}</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="table-responsive col-md-6">
+                        <table class="table-wrapper table table-hover table-striped">
+                            <thead>
+                                <tr>
+                                    <th colspan="2">Applied Applications</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight:bold">Cadre applications</td>
+                                    <td><span class="badge pull-right ng-binding"  ng-style="{ 'background-color' : (vm.applicantDashboard.cadreApplications == 0) ? 'gray' : 'red' }">{{vm.applicantDashboard.cadreApplications}}</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:bold">Non-cadre applications</td>
+                                    <td><span class="badge pull-right ng-binding"  ng-style="{ 'background-color' : (vm.applicantDashboard.nonCadreApplications == 0) ? 'gray' : 'red' }">{{vm.applicantDashboard.nonCadreApplications}}</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-responsive col-md-6">
+                        <table class="table-wrapper table table-hover table-striped">
+                            <thead>
+                                <tr>
+                                    <th colspan="2">SeatPlans</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight:bold">Cadre Seat Plans</td>
+                                    <td><span class="badge pull-right ng-binding"  ng-style="{ 'background-color' : (vm.applicantDashboard.noOfCadreSeatPlans == 0) ? 'gray' : 'red' }">{{vm.applicantDashboard.noOfCadreSeatPlans}}</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:bold">Non-cadre Seat Plans</td>
+                                    <td><span class="badge pull-right ng-binding" ng-style="{ 'background-color' : (vm.applicantDashboard.noOfNonCadreSeatPlans == 0) ? 'gray' : 'red' }">{{vm.applicantDashboard.noOfNonCadreSeatPlans}}</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="table-responsive col-md-6">
+                        <table class="table-wrapper table table-hover table-striped">
+                            <thead>
+                                <tr>
+                                    <th colspan="2">Results</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight:bold">Cadre Results</td>
+                                    <td><span class="badge pull-right ng-binding" ng-style="{ 'background-color' : (vm.applicantDashboard.noOfCadreResults == 0) ? 'gray' : 'red' }">{{vm.applicantDashboard.noOfCadreResults}}</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:bold">Non-cadre Results</td>
+                                    <td><span class="badge pull-right ng-binding" ng-style="{ 'background-color' : (vm.applicantDashboard.noOfNonCadreResults == 0) ? 'gray' : 'red' }">{{vm.applicantDashboard.noOfNonCadreResults}}</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-responsive col-md-6">
+                        <table class="table-wrapper table table-hover table-striped">
+                            <thead>
+                                <tr>
+                                    <th colspan="2">Payment Due</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight:bold">Cadre Payment</td>
+                                    <td><span class="badge pull-right ng-binding" ng-style="{ 'background-color' : (vm.applicantDashboard.noOfCadrePayment == 0) ? 'gray' : 'red' }">{{vm.applicantDashboard.noOfCadrePayment}}</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight:bold">Non-cadre Payment</td>
+                                    <td><span class="badge pull-right ng-binding" ng-style="{ 'background-color' : (vm.applicantDashboard.noOfNonCadrePayment == 0) ? 'gray' : 'red' }">{{vm.applicantDashboard.noOfNonCadrePayment}}</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

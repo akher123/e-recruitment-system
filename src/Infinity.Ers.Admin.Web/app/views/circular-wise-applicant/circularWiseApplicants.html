@@ -1,0 +1,40 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.circularWiseApplicantsForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">Circular Wise Applicants</h2>
+                    </header>
+
+                    <div class="col-sm-5">
+                        <div class="form-group">
+                            <label for="circularId" class="custom-label">Circular</label>
+                            <select name="circularId" id="circularId" class="form-control" ng-model="vm.circularId" ng-change="vm.GetCircularDetailByCircular(vm.circularId)" ng-options="option.value as option.text for option in vm.circulars" required>
+                                <option value="">--Select--</option>
+                            </select>
+                            <p ng-show="vm.circularWiseApplicantsForm.circularId.$error.required" class="help-block errormsg">Please select an option</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-5">
+                        <div class="form-group">
+                            <label for="circularDetailId" class="custom-label">Post</label>
+                            <select name="circularDetailId" id="circularDetailId" class="form-control" ng-model="vm.circularDetailId" ng-options="option.value as option.text for option in vm.circularDetails" required>
+                                <option value="">--Select--</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-2">
+                        <label></label>
+                        <div class="form-group">
+                            <button type="button" class="btn custom-btn btn-info" ng-click="vm.downloadCircularWiseApplicantsDbf()" ng-disabled="vm.circularWiseApplicantsForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> Download</button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

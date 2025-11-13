@@ -1,0 +1,47 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <form name="vm.noticeGroupForm">
+                    <header class="col-sm-12 page-header">
+                        <h2 class="warning page-header-item">{{vm.title}}</h2>
+                        <button type="button" class="btn custom-btn btn-info pull-right" ng-click="vm.save()" ng-disabled="vm.noticeGroupForm.$invalid"><span class="glyphicon glyphicon-floppy-disk"></span> {{vm.saveButtonText}}</button>
+                        <button type="button" class="btn custom-btn btn-warning btn-margin-right pull-right" ng-click="vm.close()"><span class="glyphicon glyphicon-remove-circle"></span> Close</button>
+                    </header>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="title" class="custom-label"> Title</label>
+                            <input type="text" id="title" class="form-control custom-form-control" ng-model="vm.noticeGroup.title" name="title" maxlength="250" required />
+                            <p ng-show="vm.noticeGroupForm.title.$error.required" class="help-block errormsg">Title is required</p>
+                            <p ng-show="vm.noticeGroupForm.title.$error.maxlength" class="help-block errormsg">Maximum length 250 characters</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="orderId" class="custom-label">Serial Number</label>
+                            <input type="text" id="orderId" class="form-control custom-form-control" ng-model="vm.noticeGroup.orderId" name="orderId" required />
+                            <p ng-show="vm.noticeGroupForm.orderId.$error.required" class="help-block errormsg">Order Number is required</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="remarks" class="custom-label">Description</label>
+                            <textarea type="text" id="description" class="form-control custom-form-control" ng-model="vm.noticeGroup.remarks" name="description" maxlength="200" required />
+                            <p ng-show="vm.noticeGroupForm.remarks.$error.required" class="help-block errormsg">Description  is required</p>
+                            <p ng-show="vm.noticeGroupForm.remarks.$error.maxlength" class="help-block errormsg">Maximum length 200 characters </p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <div class="checkbox">
+                                <label><input type="checkbox" ng-model="vm.noticeGroup.isActive">Active</label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

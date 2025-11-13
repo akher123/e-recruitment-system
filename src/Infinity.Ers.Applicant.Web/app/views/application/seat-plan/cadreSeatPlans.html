@@ -1,0 +1,41 @@
+﻿<div class="container-fluid">
+    <div class="row">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="page-header">
+                    <h2 class="warning page-header-item">Cadre Seat Plan</h2>
+                </div>
+                <div class="table-wrapper table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead>
+                            <tr>
+                                <th>SL No</th>
+                                <th>Circular Title</th>
+                                <th>Exam Type</th>
+                                <th>District</th>
+                                <th>Upazila</th>
+                                <th>Institution</th>
+                                <th>Registration No.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="seatPlan in vm.seatPlans">
+                                <td>{{$index+1}}</td>
+                                <td>{{seatPlan.circularTitle}}</td>
+                                <td>{{seatPlan.examType}}</td>
+                                <td>{{seatPlan.district}}</td>
+                                <td>{{seatPlan.upazila}}</td>
+                                <td>{{seatPlan.examInstitute}}</td>
+                                <td>{{seatPlan.regNo}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
